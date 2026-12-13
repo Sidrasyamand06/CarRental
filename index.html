@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GashtVIP | Luxury & Budget Cars, Vans & Airport Transfers</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- QRCode.js for offline/client-side scannable QR Passes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Arabic', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Noto Sans Arabic', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#05070a',
+            navy: {
+              950: '#060911',
+              900: '#0a0f1c',
+              800: '#111827',
+              700: '#1f2937',
+            },
+            rosegold: {
+              DEFAULT: '#d4839e',
+              light: '#f3c7d6',
+              dark: '#b76e79',
+              accent: '#e2a0bb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    .dark ::-webkit-scrollbar-track { background: #05070a; }
+    .dark ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb:hover { background: #d4839e; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4839e; }
+
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .dark .glass-nav {
+      background: rgba(5, 7, 10, 0.92);
+      border-bottom: 1px solid rgba(212, 131, 158, 0.16);
+    }
+    .light .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.75);
+    }
+
+    .hero-overlay-dark {
+      background: linear-gradient(
+        105deg,
+        rgba(5, 7, 10, 0.96) 0%,
+        rgba(10, 15, 28, 0.85) 55%,
+        rgba(10, 15, 28, 0.45) 100%
+      );
+    }
+    .hero-overlay-light {
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(248, 250, 252, 0.86) 55%,
+        rgba(248, 250, 252, 0.45) 100%
+      );
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    #qrPassBox img, #qrPassBox canvas,
+    #inspectorQrBox img, #inspectorQrBox canvas {
+      margin: 0 auto;
+      display: block;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printablePassArea, #printablePassArea * { visibility: visible; }
+      #printablePassArea { position: fixed; inset: 0; background: white; color: black; padding: 2rem; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-obsidian text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-rosegold selection:text-obsidian pb-20 lg:pb-0">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBanner" class="fixed top-24 inset-x-4 sm:inset-x-auto sm:end-6 z-[70] hidden max-w-md rounded-2xl bg-navy-900 text-white border border-rosegold/60 shadow-2xl px-4 py-3.5 flex items-center gap-3">
+    <div id="toastIconBox" class="w-9 h-9 rounded-xl bg-rosegold/20 text-rosegold flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-circle-info"></i>
+    </div>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" onclick="highlightMobileTab('home')" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rosegold to-rosegold-dark flex items-center justify-center text-obsidian shadow-lg shadow-rosegold/25 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-crown text-lg"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Gasht<span class="text-rosegold">VIP</span></span>
+            <span data-i18n="brandSubtitle" class="block text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400 -mt-1">Executive Mobility</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700 dark:text-slate-300">
+          <a href="#home" data-i18n="navHome" class="hover:text-rosegold transition-colors">Home</a>
+          <a href="#fleet" data-i18n="navFleet" class="hover:text-rosegold transition-colors">Cars & Vans</a>
+          <a href="#airport-transfer" data-i18n="navAirport" class="hover:text-rosegold transition-colors">Airport Transfer</a>
+          <a href="#how-it-works" data-i18n="navHow" class="hover:text-rosegold transition-colors">How It Works</a>
+          <a href="#policies" data-i18n="navPolicies" class="hover:text-rosegold transition-colors">Policies & FAQ</a>
+        </nav>
+
+        <!-- Actions: Language (EN / KU / AR), Theme, Auth/Bookings, Admin -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Language Switcher (English, Kurdish Sorani, Arabic ONLY) -->
+          <div class="relative">
+            <select id="languageSelect" aria-label="Select Language" class="appearance-none rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rosegold cursor-pointer">
+              <option value="en">EN • English</option>
+              <option value="ku">KU • کوردی</option>
+              <option value="ar">AR • العربية</option>
+            </select>
+          </div>
+
+          <!-- Light/Dark Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Theme" class="p-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-rosegold hover:scale-105 transition-all">
+            <i class="fa-solid fa-sun text-sm dark:hidden"></i>
+            <i class="fa-solid fa-moon text-sm hidden dark:inline"></i>
+          </button>
+
+          <!-- Customer Auth / Profile + My Bookings Trigger -->
+          <div id="authContainer" class="flex items-center gap-2"></div>
+
+          <!-- Admin Command Center Trigger -->
+          <button id="openAdminBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 dark:bg-navy-800 hover:bg-rosegold hover:text-obsidian dark:hover:bg-rosegold dark:hover:text-obsidian text-slate-200 text-xs font-bold border border-slate-700/60 transition-all">
+            <i class="fa-solid fa-shield-halved text-rosegold"></i>
+            <span data-i18n="navAdmin">Admin</span>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-slate-200">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" data-i18n="navHome" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Home</a>
+      <a href="#fleet" data-i18n="navFleet" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Cars & Vans</a>
+      <a href="#airport-transfer" data-i18n="navAirport" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Airport Transfer</a>
+      <a href="#how-it-works" data-i18n="navHow" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">How It Works</a>
+      <a href="#policies" data-i18n="navPolicies" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">Policies & FAQ</a>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+        <button type="button" onclick="openSettingsModal()" data-i18n="navSettings" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold text-center">Settings</button>
+        <button type="button" onclick="openAdminCommandCenter()" data-i18n="navAdminPortal" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-rosegold text-xs font-bold text-center">Admin Portal</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO HOME SCREEN ==================== -->
+  <section id="home" class="relative bg-slate-950 text-white overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/05070a/d4839e?text=GashtVIP+Fleet'"
+        alt="GashtVIP Executive Fleet"
+        class="w-full h-full object-cover object-center scale-105 opacity-60 dark:opacity-40"
+      />
+      <div class="absolute inset-0 hero-overlay-dark hidden dark:block"></div>
+      <div class="absolute inset-0 hero-overlay-light block dark:hidden"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold/15 border border-rosegold/30 text-rosegold text-xs font-semibold tracking-wide uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-rosegold animate-pulse"></span>
+          <span data-i18n="heroBadge">Budget Economy to VIP Luxury Cars, Vans & Airport Shuttles</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] text-slate-900 dark:text-white mb-6">
+          <span data-i18n="heroTitle1">Elevate Your Journey With</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-rosegold to-rosegold-light">GashtVIP</span>.
+        </h1>
+
+        <p data-i18n="heroDesc" class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-8">
+          Choose from affordable daily budget cars starting at $28/day, rugged 4x4 SUVs, exotic sports cars, 12-seater passenger vans, and VIP airport transfers across Sulaymaniyah, Erbil, Baghdad & Istanbul.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-10">
+          <a href="#fleet" class="px-6 py-3.5 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-bold text-sm sm:text-base shadow-xl shadow-rosegold/20 transition-all flex items-center gap-2">
+            <span data-i18n="heroCtaFleet">Explore 16+ Cars & Vans</span>
+            <i class="fa-solid fa-car-side"></i>
+          </a>
+          <a href="#airport-transfer" class="px-6 py-3.5 rounded-xl bg-slate-900/10 dark:bg-white/10 hover:bg-slate-900/20 dark:hover:bg-white/15 border border-slate-900/20 dark:border-white/15 text-slate-900 dark:text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all flex items-center gap-2">
+            <i class="fa-solid fa-plane-departure text-rosegold"></i>
+            <span data-i18n="heroCtaAirport">Book Airport Transfer</span>
+          </a>
+        </div>
+
+        <!-- Quick Trust Indicators -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-300 dark:border-slate-800 max-w-lg">
+          <div>
+            <p class="font-display font-bold text-2xl text-slate-900 dark:text-white">16+</p>
+            <p data-i18n="statVehicles" class="text-xs text-slate-600 dark:text-slate-400">Cars & Vans</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl text-rosegold">$28/d</p>
+            <p data-i18n="statStarting" class="text-xs text-slate-600 dark:text-slate-400">Starting From</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl text-slate-900 dark:text-white">24/7</p>
+            <p data-i18n="statConcierge" class="text-xs text-slate-600 dark:text-slate-400">Airport & Roadside</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search & Booking Mode Widget -->
+      <div class="relative mt-12 bg-white dark:bg-navy-900 text-slate-900 dark:text-white rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+        <form id="quickSearchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div>
+            <label for="searchType" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <i class="fa-solid fa-filter text-rosegold me-1"></i> <span data-i18n="searchVehicleType">Vehicle Class</span>
+            </label>
+            <select id="searchType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-3 text-sm font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold">
+              <option value="All" data-i18n="optAllFleet">All Fleet (28 Vehicles)</option>
+              <option value="Budget" data-i18n="optBudget">Budget / Economy ($28–$45)</option>
+              <option value="Car" data-i18n="optAllCars">All Cars (22)</option>
+              <option value="Van" data-i18n="optAllVans">All Vans (6)</option>
+              <option value="SUV" data-i18n="optSUV">SUV & 4x4</option>
+              <option value="Sports" data-i18n="optSports">Sports & Luxury</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchLocation" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <i class="fa-solid fa-location-dot text-rosegold me-1"></i> <span data-i18n="searchPickupHub">Pickup Hub</span>
+            </label>
+            <select id="searchLocation" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-3 text-sm font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold">
+              <option value="Sulaymaniyah City Lounge (Salim St)" data-i18n="hubSuliCity">Sulaymaniyah City Lounge (Salim St)</option>
+              <option value="Sulaymaniyah International Airport (ISU)" data-i18n="hubSuliAir">Sulaymaniyah Airport (ISU)</option>
+              <option value="Erbil International Airport (EBL)" data-i18n="hubErbilAir">Erbil Airport (EBL)</option>
+              <option value="Baghdad International Airport (BGW)" data-i18n="hubBaghdadAir">Baghdad Airport (BGW)</option>
+              <option value="Hotel / Doorstep Delivery" data-i18n="hubHotel">Hotel / Doorstep Delivery</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="searchPickupDateDisplay" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <i class="fa-regular fa-calendar text-rosegold me-1"></i> <span data-i18n="searchPickupDate">Pickup Date</span>
+            </label>
+            <input type="hidden" id="searchPickupDate" value="2026-12-14" />
+            <button type="button" id="searchPickupDateDisplay" onclick="openCuteCalendar('search', 'pickup')" class="w-full text-start rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rosegold bg-slate-50 dark:bg-navy-800 px-3.5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition">
+              <span id="searchPickupLabel">Dec 14, 2026</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-rosegold"></i>
+            </button>
+          </div>
+
+          <div>
+            <label for="searchReturnDateDisplay" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <i class="fa-regular fa-calendar-check text-rosegold me-1"></i> <span data-i18n="searchReturnDate">Return Date</span>
+            </label>
+            <input type="hidden" id="searchReturnDate" value="2026-12-17" />
+            <button type="button" id="searchReturnDateDisplay" onclick="openCuteCalendar('search', 'return')" class="w-full text-start rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rosegold bg-slate-50 dark:bg-navy-800 px-3.5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition">
+              <span id="searchReturnLabel">Dec 17, 2026</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-rosegold"></i>
+            </button>
+          </div>
+
+          <div>
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 dark:bg-rosegold hover:bg-slate-800 dark:hover:bg-rosegold-dark text-white dark:text-obsidian font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-rosegold dark:text-obsidian"></i>
+              <span data-i18n="searchBtn">Find Vehicle</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EXPANDED FLEET SHOWCASE (CARS & VANS) ==================== -->
+  <section id="fleet" class="py-20 bg-slate-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span data-i18n="fleetTag" class="text-xs font-bold uppercase tracking-widest text-rosegold">Complete GashtVIP Garage</span>
+          <h2 data-i18n="fleetTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">
+            Browse Cars, Budget Rides & Vans
+          </h2>
+          <p data-i18n="fleetDesc" class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Explore 28+ vehicles from economical daily city cars ($28/day) to luxury SUVs, exotic sports coupes, and 12-seater executive vans. Enjoy 10% off 3+ days and 18% off 7+ days.
+          </p>
+        </div>
+
+        <!-- Primary Group Tabs (All / Cars / Vans) + Sort -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-group="All" class="group-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 dark:bg-rosegold text-white dark:text-obsidian shadow">
+            <span data-i18n="tabAll">All</span> (<span id="countAll">28</span>)
+          </button>
+          <button data-group="Car" class="group-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <i class="fa-solid fa-car me-1"></i> <span data-i18n="tabCars">Cars</span> (<span id="countCars">22</span>)
+          </button>
+          <button data-group="Van" class="group-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <i class="fa-solid fa-van-shuttle me-1"></i> <span data-i18n="tabVans">Vans</span> (<span id="countVans">6</span>)
+          </button>
+          <select id="sortFleetSelect" aria-label="Sort vehicles" class="rounded-xl bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rosegold">
+            <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+            <option value="price-asc" data-i18n="sortPriceLow">Price: Low to High ($28+)</option>
+            <option value="price-desc" data-i18n="sortPriceHigh">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Sub-Category Filter Pills -->
+      <div id="fleetTabs" class="flex flex-wrap gap-2 mb-8">
+        <button data-filter="All" data-i18n="filterAllCategories" class="fleet-tab active px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-rosegold/20 text-rosegold border border-rosegold/40">
+          All Categories
+        </button>
+        <button data-filter="Budget" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-tag text-emerald-500 me-1"></i> <span data-i18n="filterBudget">Budget & Economy ($28–$45)</span>
+        </button>
+        <button data-filter="Sedan" data-i18n="filterSedan" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          Executive Sedans
+        </button>
+        <button data-filter="SUV" data-i18n="filterSUV" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          SUV & 4x4
+        </button>
+        <button data-filter="Sports" data-i18n="filterSports" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          Sports & Luxury
+        </button>
+        <button data-filter="Electric" data-i18n="filterElectric" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          Electric & Hybrid
+        </button>
+        <button data-filter="Passenger Van" data-i18n="filterPassengerVan" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          Passenger Vans (7–12 Seats)
+        </button>
+        <button data-filter="VIP & Cargo Van" data-i18n="filterVipCargoVan" class="fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700">
+          VIP & Cargo Vans
+        </button>
+      </div>
+
+      <!-- Duration & Discount Banner -->
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-5 py-3.5 shadow-sm">
+        <div class="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+          <span class="w-8 h-8 rounded-lg bg-rosegold/15 text-rosegold flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-calendar-days"></i>
+          </span>
+          <span>
+            <span data-i18n="showingEstimates">Estimated total for</span> <strong id="fleetDaysLabel" class="text-slate-900 dark:text-white">1 Day</strong>
+            (<span id="fleetDateRangeLabel" data-i18n="flexibleDates" class="text-slate-500">Flexible dates</span>)
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span data-i18n="discount3Days" class="text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-full">
+            3+ Days: 10% OFF
+          </span>
+          <span data-i18n="discount7Days" class="text-xs font-medium text-rosegold bg-rosegold/10 border border-rosegold/30 px-3 py-1 rounded-full">
+            7+ Days: 18% OFF
+          </span>
+        </div>
+      </div>
+
+      <!-- Fleet Grid Container -->
+      <div id="fleetGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. VIP AIRPORT TRANSFER SECTION ==================== -->
+  <section id="airport-transfer" class="py-20 bg-white dark:bg-navy-900 border-y border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left: Info -->
+        <div class="lg:col-span-5">
+          <span data-i18n="airportTag" class="text-xs font-bold uppercase tracking-widest text-rosegold">Chauffeur & Terminal Meet</span>
+          <h2 data-i18n="airportTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1 mb-4">
+            VIP Airport Transfer Service
+          </h2>
+          <p data-i18n="airportDesc" class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 text-sm sm:text-base">
+            Arriving at or departing from Sulaymaniyah (ISU), Erbil (EBL), Baghdad (BGW), or Istanbul (IST)? Our uniformed chauffeur awaits in the arrivals hall with a personalized GashtVIP name board, flight tracking, and 60 minutes free wait time.
+          </p>
+
+          <div class="space-y-3 text-sm text-slate-700 dark:text-slate-300 mb-8">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-plane-arrival text-rosegold text-lg w-6"></i>
+              <span data-i18n="airportPoint1">Live flight radar tracking for early or delayed flights</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-id-badge text-rosegold text-lg w-6"></i>
+              <span data-i18n="airportPoint2">Meet & Greet inside terminal with VIP name sign</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-van-shuttle text-rosegold text-lg w-6"></i>
+              <span data-i18n="airportPoint3">Economy Sedans, Luxury SUVs, or 12-Seater Family Vans</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-navy-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <p data-i18n="airportFixedRatesTitle" class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-1">Fixed Transparent Transfer Rates</p>
+            <p class="font-display font-extrabold text-2xl text-rosegold">$35 – $120 <span data-i18n="airportOneWayNote" class="text-xs text-slate-500 font-normal">/ all-inclusive one-way</span></p>
+          </div>
+        </div>
+
+        <!-- Right: Airport Transfer Booking Form -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-navy-950 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-ticket text-rosegold"></i>
+              <span data-i18n="airportFormTitle">Schedule Airport Pickup or Drop-off</span>
+            </h3>
+            <span data-i18n="authRequiredChip" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rosegold/15 text-rosegold border border-rosegold/30">
+              <i class="fa-solid fa-lock me-1"></i> Account Required
+            </span>
+          </div>
+
+          <form id="airportTransferForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="transferDirection" data-i18n="lblTransferDir" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Transfer Direction *</label>
+                <select id="transferDirection" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold">
+                  <option value="Airport Pickup (Arrivals → City/Hotel)" data-i18n="dirPickup">Airport Pickup (Arrivals → City/Hotel)</option>
+                  <option value="Airport Drop-off (City/Hotel → Departures)" data-i18n="dirDropoff">Airport Drop-off (City/Hotel → Departures)</option>
+                </select>
+              </div>
+              <div>
+                <label for="transferAirport" data-i18n="lblSelectAirport" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Select Airport *</label>
+                <select id="transferAirport" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold">
+                  <option value="Sulaymaniyah International Airport (ISU)" data-i18n="airSuli">Sulaymaniyah International Airport (ISU)</option>
+                  <option value="Erbil International Airport (EBL)" data-i18n="airErbil">Erbil International Airport (EBL)</option>
+                  <option value="Baghdad International Airport (BGW)" data-i18n="airBaghdad">Baghdad International Airport (BGW)</option>
+                  <option value="Istanbul Airport (IST)" data-i18n="airIst">Istanbul Airport (IST)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="transferPassengerName" data-i18n="lblPassengerName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Passenger Name *</label>
+                <input type="text" id="transferPassengerName" required placeholder="e.g., Aram Karimi" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+              <div>
+                <label for="transferFlightNum" data-i18n="lblFlightNum" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Flight Number *</label>
+                <input type="text" id="transferFlightNum" required placeholder="e.g., QR-452" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+              <div>
+                <label for="transferSignName" data-i18n="lblSignText" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Terminal Sign Text</label>
+                <input type="text" id="transferSignName" data-i18n-placeholder="phSignText" placeholder="Name on welcome board" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="transferDate" data-i18n="lblFlightDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Flight Date *</label>
+                <input type="date" id="transferDate" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+              <div>
+                <label for="transferTime" data-i18n="lblPickupTime" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Pickup Time *</label>
+                <input type="time" id="transferTime" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+              <div>
+                <label for="transferDestination" data-i18n="lblHotelAddress" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Hotel / Address *</label>
+                <input type="text" id="transferDestination" required placeholder="e.g., Grand Millennium" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+            </div>
+
+            <div>
+              <label for="transferVehicle" data-i18n="lblTransferClass" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Select Transfer Vehicle Class</label>
+              <select id="transferVehicle" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-800 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rosegold">
+                <option value="Economy Sedan (Toyota Corolla / Elantra) - $35">Economy Sedan (Toyota Corolla / Elantra) — $35</option>
+                <option value="Executive Sedan (Mercedes-Benz E-Class) - $65">Executive Sedan (Mercedes-Benz E-Class) — $65</option>
+                <option value="Luxury 4x4 SUV (Range Rover Autobiography) - $90">Luxury 4x4 SUV (Range Rover Autobiography) — $90</option>
+                <option value="VIP Family Van (Mercedes V-Class / Hyundai Staria 9-Seater) - $105">VIP Family Van (Mercedes V-Class / Hyundai Staria 9-Seater) — $105</option>
+                <option value="Group Shuttle Van (Toyota HiAce 12-Seater) - $120">Group Shuttle Van (Toyota HiAce 12-Seater) — $120</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-qrcode"></i>
+              <span data-i18n="btnConfirmAirportQr">Confirm Airport Transfer & Generate QR</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. HOW IT WORKS ==================== -->
+  <section id="how-it-works" class="py-20 bg-slate-100 dark:bg-navy-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span data-i18n="howTag" class="text-xs font-bold uppercase tracking-widest text-rosegold">Simple & Transparent</span>
+        <h2 data-i18n="howTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">How GashtVIP Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-7 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-rosegold/15 text-rosegold flex items-center justify-center font-display font-extrabold text-lg">01</div>
+          <h3 data-i18n="step1Title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Create Account & Choose Vehicle</h3>
+          <p data-i18n="step1Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sign in or register in seconds, browse exterior, interior cabin, and wheel photos, and select your car, van, or airport ride.</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-7 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-rosegold/15 text-rosegold flex items-center justify-center font-display font-extrabold text-lg">02</div>
+          <h3 data-i18n="step2Title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Customize Pickup & Dates</h3>
+          <p data-i18n="step2Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pick your hub from our dropdown options, set pickup & return dates for automatic multi-day discounts, and add extras.</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-7 space-y-3 shadow-sm">
+          <div class="w-12 h-12 rounded-2xl bg-rosegold/15 text-rosegold flex items-center justify-center font-display font-extrabold text-lg">03</div>
+          <h3 data-i18n="step3Title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Get Instant QR Pass & Drive</h3>
+          <p data-i18n="step3Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Receive a scannable GashtVIP Digital Booking Pass with QR verification for rapid terminal or lounge pickup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. POLICIES & FAQ ACCORDION (AT END OF WEBSITE) ==================== -->
+  <section id="policies" class="py-20 bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span data-i18n="faqTag" class="text-xs font-bold uppercase tracking-widest text-rosegold">Clear Rental Terms</span>
+        <h2 data-i18n="faqTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-1">Rental Policies & Frequently Asked Questions</h2>
+        <p data-i18n="faqSubtitle" class="text-sm text-slate-600 dark:text-slate-400 mt-2">Everything you need to know before reserving your GashtVIP vehicle or airport transfer.</p>
+      </div>
+
+      <div id="faqAccordionContainer" class="space-y-3">
+        <!-- Rendered dynamically via JS in EN, KU, AR -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-obsidian text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-extrabold text-base text-white">Gasht<span class="text-rosegold">VIP</span></span>
+        <span data-i18n="footerRights">© 2026 GashtVIP Mobility. All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#home" data-i18n="navHome" class="hover:text-rosegold">Home</a>
+        <a href="#fleet" data-i18n="navFleet" class="hover:text-rosegold">Cars & Vans</a>
+        <a href="#airport-transfer" data-i18n="navAirport" class="hover:text-rosegold">Airport Transfer</a>
+        <a href="#policies" data-i18n="navPolicies" class="hover:text-rosegold">Policies & FAQ</a>
+        <button type="button" onclick="openSettingsModal()" data-i18n="navSettings" class="hover:text-rosegold">Settings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE APP BOTTOM BAR (HOME / FLEET LIST / MY BOOKINGS / SETTINGS) ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around">
+    <a href="#home" onclick="highlightMobileTab('home')" data-app-tab="home" class="app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-extrabold text-rosegold">
+      <i class="fa-solid fa-house text-sm"></i>
+      <span data-i18n="navHome">Home</span>
+    </a>
+    <a href="#fleet" onclick="highlightMobileTab('list')" data-app-tab="list" class="app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <i class="fa-solid fa-car-side text-sm"></i>
+      <span data-i18n="navList">Fleet List</span>
+    </a>
+    <button type="button" onclick="openMyBookingsDrawer()" data-app-tab="bookings" class="app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <i class="fa-solid fa-qrcode text-sm"></i>
+      <span data-i18n="navMyBookings">My Bookings</span>
+    </button>
+    <button type="button" onclick="openSettingsModal()" data-app-tab="settings" class="app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <i class="fa-solid fa-gear text-sm"></i>
+      <span data-i18n="navSettings">Settings</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: MANDATORY CUSTOMER LOGIN / REGISTER GATE ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span data-i18n="authGateTag" class="text-[11px] font-bold uppercase tracking-widest text-rosegold">GashtVIP Member Access</span>
+          <h3 data-i18n="authTitle" class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Sign In or Create Account</h3>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:text-rose-500"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <p data-i18n="authGateSubtitle" class="text-xs text-slate-600 dark:text-slate-400 bg-rosegold/10 border border-rosegold/25 rounded-xl p-3">
+        Please sign in or register an account to complete your car rental or airport transfer booking and generate your QR pass.
+      </p>
+
+      <!-- Login / Register Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-navy-950">
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" data-i18n="tabSignIn" class="py-2 rounded-lg text-xs font-extrabold bg-rosegold text-obsidian transition">Sign In</button>
+        <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" data-i18n="tabRegister" class="py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 transition">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-3.5">
+        <div>
+          <label for="loginEmail" data-i18n="lblEmail" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Email *</label>
+          <input type="email" id="loginEmail" required placeholder="customer@gashtvip.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <div>
+          <label for="loginPassword" data-i18n="lblPassword" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Password *</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <button type="submit" data-i18n="btnSignIn" class="w-full py-3 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-sm shadow-lg transition">Sign In & Continue</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden space-y-3">
+        <div>
+          <label for="regName" data-i18n="lblFullName" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Full Name *</label>
+          <input type="text" id="regName" required placeholder="e.g., Sidra Syamand" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <div>
+          <label for="regEmail" data-i18n="lblEmail" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Email *</label>
+          <input type="email" id="regEmail" required placeholder="sidra@gashtvip.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <div>
+          <label for="regPhone" data-i18n="lblPhone" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Phone Number *</label>
+          <input type="tel" id="regPhone" required placeholder="+964 770 123 4567" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <div>
+          <label for="regPassword" data-i18n="lblPassword" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Password *</label>
+          <input type="password" id="regPassword" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+        </div>
+        <button type="submit" data-i18n="btnCreateAccount" class="w-full py-3 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-sm shadow-lg transition">Create Account & Continue</button>
+      </form>
+
+      <!-- Instant 1-Click Demo Customer Login -->
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+        <button type="button" onclick="instantDemoCustomerLogin()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-navy-800 hover:border-rosegold border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-bolt text-rosegold"></i>
+          <span data-i18n="btnDemoCustomer">1-Click Demo Customer Login</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SPLIT-SCREEN BOOKING & MULTI-ANGLE GALLERY MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-5xl w-full shadow-2xl my-auto max-h-[94vh] overflow-y-auto">
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 sticky top-0 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md z-10">
+        <div>
+          <span id="modalVehicleCategory" class="text-xs font-bold uppercase tracking-wider text-rosegold"></span>
+          <h3 id="modalVehicleName" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white"></h3>
+        </div>
+        <button type="button" onclick="closeBookingModal()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:text-rose-500 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- SPLIT-SCREEN BODY -->
+      <div id="bookingSplitContent" class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+        <!-- LEFT COLUMN: 3-ANGLE CAR GALLERY (EXTERIOR, INTERIOR, WHEELS) + SPECS + PRICE CARD -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Main Large Selected Photo -->
+          <div class="relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-navy-950 border border-slate-200 dark:border-slate-800">
+            <img id="modalMainCarImg" src="" alt="Selected Vehicle Angle" onerror="this.src='https://placehold.co/800x500/05070a/d4839e?text=GashtVIP+View'" class="w-full h-full object-cover transition-all duration-300" />
+            <span id="modalActiveAngleBadge" class="absolute bottom-3 start-3 px-3 py-1 rounded-lg bg-obsidian/85 text-rosegold-light text-xs font-bold backdrop-blur-md border border-rosegold/30">
+              Exterior View
+            </span>
+          </div>
+
+          <!-- 3 Thumbnail Switcher Buttons: Exterior | Interior Cabin | Wheels & Rims -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" id="thumbBtnExterior" onclick="switchGalleryAngle('exterior')" class="gallery-thumb-btn group relative rounded-xl overflow-hidden border-2 border-rosegold bg-navy-950 h-20 focus:outline-none">
+              <img id="thumbImgExterior" src="" alt="Exterior" class="w-full h-full object-cover opacity-95 group-hover:scale-105 transition" />
+              <span data-i18n="angleExterior" class="absolute inset-x-0 bottom-0 bg-obsidian/85 text-[10px] font-bold text-white py-1 text-center">Exterior</span>
+            </button>
+            <button type="button" id="thumbBtnInterior" onclick="switchGalleryAngle('interior')" class="gallery-thumb-btn group relative rounded-xl overflow-hidden border-2 border-transparent bg-navy-950 h-20 focus:outline-none">
+              <img id="thumbImgInterior" src="" alt="Interior Cabin" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition" />
+              <span data-i18n="angleInterior" class="absolute inset-x-0 bottom-0 bg-obsidian/85 text-[10px] font-bold text-white py-1 text-center">Interior Cabin</span>
+            </button>
+            <button type="button" id="thumbBtnWheels" onclick="switchGalleryAngle('wheels')" class="gallery-thumb-btn group relative rounded-xl overflow-hidden border-2 border-transparent bg-navy-950 h-20 focus:outline-none">
+              <img id="thumbImgWheels" src="" alt="Wheels & Rims" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition" />
+              <span data-i18n="angleWheels" class="absolute inset-x-0 bottom-0 bg-obsidian/85 text-[10px] font-bold text-white py-1 text-center">Wheels & Rims</span>
+            </button>
+          </div>
+
+          <!-- Vehicle Specs Grid -->
+          <div id="modalSpecsGrid" class="grid grid-cols-2 gap-2.5 text-xs bg-slate-50 dark:bg-navy-950 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          </div>
+
+          <!-- Live Price Breakdown Card -->
+          <div class="rounded-2xl bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span><span data-i18n="sumBase">Base Rate</span> (<span id="bkDaysPreview">1</span>d × $<span id="bkDailyPreview">0</span>)</span>
+              <span id="bkSumBase" class="font-semibold">$0</span>
+            </div>
+            <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+              <span data-i18n="sumDiscount">Multi-Day Discount</span>
+              <span id="bkSumDiscount" class="font-semibold">-$0</span>
+            </div>
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span data-i18n="sumExtras">Selected Add-ons</span>
+              <span id="bkSumExtras" class="font-semibold">$0</span>
+            </div>
+            <div class="flex justify-between font-display font-extrabold text-base sm:text-lg pt-2.5 border-t border-slate-200 dark:border-slate-800 text-rosegold">
+              <span data-i18n="sumTotal">Grand Total</span>
+              <span id="bkSumTotal">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: DETAILED BOOKING FORM WITH PICKUP / DROP-OFF HUB DROPDOWNS -->
+        <div class="lg:col-span-7">
+          <form id="bookingForm" class="space-y-4">
+            <!-- Pickup & Drop-off Hub Dropdowns -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="bkPickupHub" data-i18n="lblPickupHub" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pickup Hub *</label>
+                <select id="bkPickupHub" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold">
+                  <option value="Sulaymaniyah City Lounge (Salim St)" data-i18n="hubSuliCity">Sulaymaniyah City Lounge (Salim St)</option>
+                  <option value="Sulaymaniyah International Airport (ISU)" data-i18n="hubSuliAir">Sulaymaniyah International Airport (ISU)</option>
+                  <option value="Erbil International Airport (EBL)" data-i18n="hubErbilAir">Erbil International Airport (EBL)</option>
+                  <option value="Baghdad International Airport (BGW)" data-i18n="hubBaghdadAir">Baghdad International Airport (BGW)</option>
+                  <option value="Hotel / Doorstep Delivery" data-i18n="hubHotel">Hotel / Doorstep Delivery</option>
+                </select>
+              </div>
+              <div>
+                <label for="bkDropoffHub" data-i18n="lblDropoffHub" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Drop-off Hub *</label>
+                <select id="bkDropoffHub" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold">
+                  <option value="Same as Pickup Hub" data-i18n="hubSameAsPickup">Same as Pickup Hub</option>
+                  <option value="Sulaymaniyah City Lounge (Salim St)" data-i18n="hubSuliCity">Sulaymaniyah City Lounge (Salim St)</option>
+                  <option value="Sulaymaniyah International Airport (ISU)" data-i18n="hubSuliAir">Sulaymaniyah International Airport (ISU)</option>
+                  <option value="Erbil International Airport (EBL)" data-i18n="hubErbilAir">Erbil International Airport (EBL)</option>
+                  <option value="Baghdad International Airport (BGW)" data-i18n="hubBaghdadAir">Baghdad International Airport (BGW)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Pickup Date, Pickup Time, Return Date -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="bkPickupDateDisplay" data-i18n="searchPickupDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pickup Date *</label>
+                <input type="hidden" id="bkPickupDate" required />
+                <button type="button" id="bkPickupDateDisplay" onclick="openCuteCalendar('booking', 'pickup')" class="w-full text-start rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rosegold bg-slate-50 dark:bg-navy-800 px-3 py-2.5 text-sm font-semibold flex items-center justify-between transition">
+                  <span id="bkPickupLabel">Dec 14, 2026</span>
+                  <i class="fa-regular fa-calendar text-rosegold text-xs"></i>
+                </button>
+              </div>
+              <div>
+                <label for="bkPickupTime" data-i18n="lblPickupTime" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pickup Time *</label>
+                <select id="bkPickupTime" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold">
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="09:00 PM">09:00 PM</option>
+                </select>
+              </div>
+              <div>
+                <label for="bkReturnDateDisplay" data-i18n="searchReturnDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Return Date *</label>
+                <input type="hidden" id="bkReturnDate" required />
+                <button type="button" id="bkReturnDateDisplay" onclick="openCuteCalendar('booking', 'return')" class="w-full text-start rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rosegold bg-slate-50 dark:bg-navy-800 px-3 py-2.5 text-sm font-semibold flex items-center justify-between transition">
+                  <span id="bkReturnLabel">Dec 17, 2026</span>
+                  <i class="fa-regular fa-calendar-check text-rosegold text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Customer Phone & Driver's License -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="bkPhone" data-i18n="lblPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Phone Number *</label>
+                <input type="tel" id="bkPhone" required placeholder="+964 770 000 0000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+              <div>
+                <label for="bkLicense" data-i18n="lblLicense" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Driver's License ID *</label>
+                <input type="text" id="bkLicense" required placeholder="SL-884120" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              </div>
+            </div>
+
+            <!-- Optional Add-ons (4 Checkboxes) -->
+            <div>
+              <span data-i18n="lblExtrasPerDay" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Optional Extras (Per Day)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-rosegold/50">
+                  <input type="checkbox" id="bkExtraInsurance" class="accent-rosegold w-4 h-4" />
+                  <span><strong data-i18n="extInsurance">Full VIP Insurance</strong> (+$15/d)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-rosegold/50">
+                  <input type="checkbox" id="bkExtraDriver" class="accent-rosegold w-4 h-4" />
+                  <span><strong data-i18n="extChauffeur">Professional Chauffeur</strong> (+$35/d)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-rosegold/50">
+                  <input type="checkbox" id="bkExtraSeat" class="accent-rosegold w-4 h-4" />
+                  <span><strong data-i18n="extChildSeat">Child Safety Seat</strong> (+$8/d)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-rosegold/50">
+                  <input type="checkbox" id="bkExtraMileage" class="accent-rosegold w-4 h-4" />
+                  <span><strong data-i18n="extUnlimited">Unlimited Mileage</strong> (+$12/d)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Special Notes -->
+            <div>
+              <label for="bkNotes" data-i18n="lblNotesOptional" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Special Notes (Optional)</label>
+              <input type="text" id="bkNotes" data-i18n-placeholder="phNotes" placeholder="Flight number, hotel address, or special requests..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rosegold" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-sm shadow-xl shadow-rosegold/20 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-qrcode"></i>
+              <span data-i18n="btnCompleteBookingQr">Confirm Reservation & Generate QR Pass</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- EXECUTIVE DIGITAL BOOKING PASS (SHOWN AFTER CONFIRMATION) -->
+      <div id="bookingPassConfirmation" class="hidden p-6 sm:p-8">
+        <div id="printablePassArea" class="max-w-lg mx-auto rounded-3xl bg-slate-50 dark:bg-navy-950 border-2 border-rosegold/60 p-6 text-center space-y-4 shadow-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-extrabold">
+            <i class="fa-solid fa-circle-check"></i>
+            <span data-i18n="qrConfirmedBadge">GashtVIP Digital Booking Pass</span>
+          </div>
+          <h4 id="passVehicleHeadline" class="font-display font-extrabold text-xl text-slate-900 dark:text-white"></h4>
+          <div class="bg-white p-4 rounded-2xl w-44 h-44 mx-auto flex items-center justify-center shadow-md">
+            <div id="qrPassBox"></div>
+          </div>
+          <p data-i18n="qrScanText" class="text-xs text-slate-500 dark:text-slate-400">Present this scannable QR code at the GashtVIP terminal desk or lounge for instant key handover.</p>
+          <div id="passSummaryDetails" class="text-start rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-4 text-xs space-y-1.5"></div>
+          <div class="flex gap-3 pt-2">
+            <button type="button" onclick="window.print()" class="flex-1 py-3 rounded-xl bg-slate-200 dark:bg-navy-800 font-bold text-xs flex items-center justify-center gap-2">
+              <i class="fa-solid fa-print"></i> <span data-i18n="btnPrintPass">Print / Save Pass</span>
+            </button>
+            <button type="button" onclick="closeBookingModal()" class="flex-1 py-3 rounded-xl bg-rosegold text-obsidian font-extrabold text-xs" data-i18n="btnDone">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CUSTOMER "MY BOOKINGS" & QR PASS DRAWER ==================== -->
+  <div id="myBookingsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-auto max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span data-i18n="myBookingsTag" class="text-xs font-bold uppercase tracking-wider text-rosegold">Member Reservations</span>
+          <h3 data-i18n="myBookingsTitle" class="font-display font-extrabold text-2xl">My Bookings & QR Passes</h3>
+        </div>
+        <button type="button" onclick="closeMyBookingsDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="customerBookingsList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: QR PASS INSPECTOR ==================== -->
+  <div id="qrInspectorModal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-rosegold">GashtVIP QR PASS</span>
+        <button type="button" onclick="closeQrInspector()" class="p-1.5 rounded-xl bg-slate-100 dark:bg-navy-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="bg-white p-4 rounded-2xl w-44 h-44 mx-auto flex items-center justify-center">
+        <div id="inspectorQrBox"></div>
+      </div>
+      <div id="inspectorDetails" class="text-start rounded-2xl bg-slate-100 dark:bg-navy-950 p-4 text-xs space-y-1.5"></div>
+      <button type="button" onclick="closeQrInspector()" data-i18n="btnDone" class="w-full py-2.5 rounded-xl bg-rosegold text-obsidian font-extrabold text-sm">Done</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="settingsTitle" class="font-display font-extrabold text-xl">App & Website Settings</h3>
+        <button type="button" onclick="closeSettingsModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <p data-i18n="settingsLangTitle" class="font-bold text-sm">Language & Direction</p>
+            <p data-i18n="settingsLangNote" class="text-slate-500">English (LTR), Kurdish Sorani (RTL), Arabic (RTL)</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="changeLanguage('en')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-navy-800 font-bold hover:bg-rosegold hover:text-obsidian">EN</button>
+            <button type="button" onclick="changeLanguage('ku')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-navy-800 font-bold hover:bg-rosegold hover:text-obsidian">کوردی</button>
+            <button type="button" onclick="changeLanguage('ar')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-navy-800 font-bold hover:bg-rosegold hover:text-obsidian">عربي</button>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <p data-i18n="settingsThemeTitle" class="font-bold text-sm">Appearance Theme</p>
+            <p data-i18n="settingsThemeNote" class="text-slate-500">Dark Obsidian & Navy or Light Mode</p>
+          </div>
+          <button type="button" onclick="toggleTheme()" data-i18n="btnToggleTheme" class="px-4 py-2 rounded-xl bg-rosegold text-obsidian font-extrabold">Switch Theme</button>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <p data-i18n="settingsResetTitle" class="font-bold text-sm text-rose-500">Reset Demo Data</p>
+            <p data-i18n="settingsResetNote" class="text-slate-500">Restore default 28 GashtVIP vehicles & clear bookings</p>
+          </div>
+          <button type="button" onclick="resetGashtDemoData()" data-i18n="btnResetData" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-500 font-bold">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUTE 3-MONTH MULTI-PANEL RANGE CALENDAR MODAL ==================== -->
+  <div id="cuteCalendarModal" class="fixed inset-0 z-[75] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="if(event.target===this) closeCuteCalendar()">
+    <div class="bg-white dark:bg-navy-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl my-auto space-y-5">
+      <!-- Top Bar: Active Step Pills + Arrows + Close -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shiftCalendarMonths(-1)" aria-label="Previous Month" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-rosegold hover:text-obsidian flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button type="button" onclick="shiftCalendarMonths(1)" aria-label="Next Month" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-rosegold hover:text-obsidian flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+          <span class="ms-2 font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white" data-i18n="calHeaderTitle">Select Rental Dates</span>
+        </div>
+
+        <!-- Cute Pickup / Return Pill Switcher -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="calPillPickup" onclick="setCalendarSelectingEdge('pickup')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-rosegold bg-rosegold/15 text-slate-900 dark:text-white transition">
+            <span class="text-[10px] uppercase block text-rosegold" data-i18n="searchPickupDate">Pickup Date</span>
+            <span id="calPillPickupVal">Dec 14, 2026</span>
+          </button>
+          <i class="fa-solid fa-arrow-right text-slate-400 text-xs"></i>
+          <button type="button" id="calPillReturn" onclick="setCalendarSelectingEdge('return')" class="px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-slate-700 dark:text-slate-300 transition">
+            <span class="text-[10px] uppercase block text-slate-400" data-i18n="searchReturnDate">Return Date</span>
+            <span id="calPillReturnVal">Dec 17, 2026</span>
+          </button>
+          <button type="button" onclick="closeCuteCalendar()" class="ms-1 p-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:text-rose-500">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Month Side-by-Side Calendar Grid (Like Screenshot) -->
+      <div id="cuteThreeMonthGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by renderCuteCalendar() -->
+      </div>
+
+      <!-- Bottom Summary & Confirm Button -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-1.5 font-bold text-rosegold">
+            <i class="fa-solid fa-sparkles"></i>
+            <span id="calSummaryBadge">3 Days Selected • 10% Multi-Day Discount Unlocked!</span>
+          </span>
+        </div>
+        <button type="button" onclick="confirmCuteCalendarSelection()" class="px-6 py-3 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-xs sm:text-sm shadow-lg transition">
+          <span data-i18n="calApplyBtn">Apply Dates</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN OVERLAY: VERY ADVANCED ADMIN COMMAND CENTER ==================== -->
+  <div id="adminCommandOverlay" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-md overflow-y-auto">
+    <!-- Step A: Admin Login Gate (shown if admin not authenticated) -->
+    <div id="adminLoginGate" class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-navy-900 border border-slate-800 rounded-3xl max-w-md w-full p-7 text-white space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-rosegold text-obsidian flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-rosegold font-bold">GashtVIP Executive</span>
+              <h3 data-i18n="adminLoginTitle" class="font-display font-extrabold text-lg">Admin Command Center</h3>
+            </div>
+          </div>
+          <button type="button" onclick="closeAdminCommandCenter()" class="p-2 rounded-xl bg-navy-800 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="rounded-2xl bg-navy-950 border border-rosegold/30 p-3.5 text-xs text-slate-300 space-y-1">
+          <p class="font-bold text-rosegold">Demo Admin Credentials:</p>
+          <p>Email: <span class="font-mono text-white">admin@gashtvip.com</span></p>
+          <p>Password: <span class="font-mono text-white">admin123</span></p>
+        </div>
+
+        <form id="adminAuthForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Admin Email</label>
+            <input type="email" id="adminLoginEmail" required value="admin@gashtvip.com" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-rosegold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Password</label>
+            <input type="password" id="adminLoginPass" required value="admin123" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-rosegold" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-sm">Enter Command Center</button>
+        </form>
+
+        <button type="button" onclick="instantDemoAdminLogin()" class="w-full py-2.5 rounded-xl bg-navy-800 hover:border-rosegold border border-slate-700 text-xs font-bold text-rosegold">
+          1-Click Instant Admin Access
+        </button>
+      </div>
+    </div>
+
+    <!-- Step B: Advanced Multi-Tab Executive Dashboard -->
+    <div id="adminDashboardShell" class="hidden min-h-screen flex flex-col lg:flex-row text-slate-100">
+      <!-- Left Sidebar -->
+      <aside class="lg:w-64 bg-navy-900 border-b lg:border-b-0 lg:border-e border-slate-800 p-5 flex flex-col justify-between shrink-0">
+        <div class="space-y-6">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rosegold text-obsidian flex items-center justify-center font-bold"><i class="fa-solid fa-crown"></i></div>
+              <div>
+                <span class="font-display font-extrabold text-base text-white">Gasht<span class="text-rosegold">VIP</span></span>
+                <span class="block text-[10px] text-slate-400 uppercase tracking-wider">Admin Ops</span>
+              </div>
+            </div>
+            <button type="button" onclick="closeAdminCommandCenter()" class="lg:hidden p-2 rounded-xl bg-navy-800 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <nav class="flex lg:flex-col gap-2 overflow-x-auto pb-1 lg:pb-0">
+            <button type="button" onclick="switchAdminTab('overview')" data-adm-tab="overview" class="adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-extrabold bg-rosegold text-obsidian shrink-0">
+              <i class="fa-solid fa-chart-line"></i> <span data-i18n="admTabOverview">Analytics & Overview</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('fleet')" data-adm-tab="fleet" class="adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-navy-800 shrink-0">
+              <i class="fa-solid fa-car"></i> <span data-i18n="admTabFleet">Fleet Management</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('bookings')" data-adm-tab="bookings" class="adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-navy-800 shrink-0">
+              <i class="fa-solid fa-calendar-check"></i> <span data-i18n="admTabBookings">Reservations</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('customers')" data-adm-tab="customers" class="adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-navy-800 shrink-0">
+              <i class="fa-solid fa-users"></i> <span data-i18n="admTabCustomers">Customers Directory</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="hidden lg:block pt-6 border-t border-slate-800 space-y-2">
+          <button type="button" onclick="closeAdminCommandCenter()" class="w-full py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-rosegold hover:text-obsidian text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> <span>Back to Website</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Admin Content Area -->
+      <main class="flex-1 p-5 sm:p-8 max-w-7xl mx-auto w-full space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-rosegold">GashtVIP Executive Control</span>
+            <h2 id="admCurrentSectionTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white">Analytics & Overview</h2>
+          </div>
+          <button type="button" onclick="closeAdminCommandCenter()" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-rose-500/20 hover:text-rose-400 text-xs font-bold border border-slate-700">
+            Exit Admin <i class="fa-solid fa-xmark ms-1"></i>
+          </button>
+        </div>
+
+        <!-- TAB 1: ANALYTICS & OVERVIEW -->
+        <section id="admPanelOverview" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5">
+              <p class="text-xs text-slate-400 font-bold uppercase">Total Fleet Size</p>
+              <p id="kpiFleetTotal" class="font-display font-extrabold text-3xl text-white mt-2">16</p>
+              <p class="text-xs text-emerald-400 mt-1">Cars & Vans Combined</p>
+            </div>
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5">
+              <p class="text-xs text-slate-400 font-bold uppercase">Available vs. Rented</p>
+              <p id="kpiAvailRatio" class="font-display font-extrabold text-3xl text-emerald-400 mt-2">16 / 0</p>
+              <p class="text-xs text-slate-400 mt-1">Ready for Dispatch</p>
+            </div>
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5">
+              <p class="text-xs text-slate-400 font-bold uppercase">Total Reservations</p>
+              <p id="kpiBookingsTotal" class="font-display font-extrabold text-3xl text-rosegold mt-2">0</p>
+              <p class="text-xs text-slate-400 mt-1">Rentals & Airport Transfers</p>
+            </div>
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-5">
+              <p class="text-xs text-slate-400 font-bold uppercase">Estimated Revenue</p>
+              <p id="kpiRevenueTotal" class="font-display font-extrabold text-3xl text-amber-400 mt-2">$0</p>
+              <p class="text-xs text-slate-400 mt-1">Confirmed & Active Orders</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Category Distribution Progress Bars -->
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-6 space-y-4">
+              <h3 class="font-display font-bold text-base text-white">Fleet Category Distribution</h3>
+              <div id="admCategoryBars" class="space-y-3 text-xs"></div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="rounded-2xl bg-navy-900 border border-slate-800 p-6 space-y-4">
+              <h3 class="font-display font-bold text-base text-white">Recent Reservation Activity</h3>
+              <div id="admRecentFeed" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: FLEET MANAGEMENT (FULL CRUD + 3-PHOTO URLS) -->
+        <section id="admPanelFleet" class="hidden space-y-5">
+          <!-- Filters + Add Button -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900 border border-slate-800 p-4 rounded-2xl">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <input type="text" id="admFleetSearch" oninput="renderAdminFleetTable()" placeholder="Search model name..." class="rounded-xl bg-navy-800 border border-slate-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-rosegold" />
+              <select id="admFleetCatFilter" onchange="renderAdminFleetTable()" class="rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="All">All Categories</option>
+                <option value="Budget">Budget</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="Sports">Sports</option>
+                <option value="Electric">Electric</option>
+                <option value="Passenger Van">Passenger Van</option>
+                <option value="VIP & Cargo Van">VIP & Cargo Van</option>
+              </select>
+              <select id="admFleetStatusFilter" onchange="renderAdminFleetTable()" class="rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-xs text-white">
+                <option value="All">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Rented">Rented / Maintenance</option>
+              </select>
+            </div>
+            <button type="button" onclick="openAdminVehicleFormModal()" class="px-4 py-2.5 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian font-extrabold text-xs flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Add New Vehicle
+            </button>
+          </div>
+
+          <!-- Fleet Table -->
+          <div class="overflow-x-auto rounded-2xl bg-navy-900 border border-slate-800">
+            <table class="w-full text-start text-xs">
+              <thead class="bg-navy-950 text-slate-400 uppercase">
+                <tr>
+                  <th class="py-3.5 px-4 text-start">Vehicle & Specs</th>
+                  <th class="py-3.5 px-4 text-start">Group / Class</th>
+                  <th class="py-3.5 px-4 text-start">Daily Rate</th>
+                  <th class="py-3.5 px-4 text-start">Status</th>
+                  <th class="py-3.5 px-4 text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admFleetTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: RESERVATIONS & BOOKINGS MANAGER -->
+        <section id="admPanelBookings" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center gap-3 bg-navy-900 border border-slate-800 p-4 rounded-2xl">
+            <input type="text" id="admBookingSearch" oninput="renderAdminBookingsTable()" placeholder="Search Booking ID or Customer..." class="rounded-xl bg-navy-800 border border-slate-700 px-3.5 py-2 text-xs text-white flex-1 min-w-[200px]" />
+            <select id="admBookingStatusFilter" onchange="renderAdminBookingsTable()" class="rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-xs text-white">
+              <option value="All">All Booking Statuses</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl bg-navy-900 border border-slate-800">
+            <table class="w-full text-start text-xs">
+              <thead class="bg-navy-950 text-slate-400 uppercase">
+                <tr>
+                  <th class="py-3.5 px-4 text-start">Booking ID</th>
+                  <th class="py-3.5 px-4 text-start">Customer & Contact</th>
+                  <th class="py-3.5 px-4 text-start">Vehicle & Schedule</th>
+                  <th class="py-3.5 px-4 text-start">Total</th>
+                  <th class="py-3.5 px-4 text-start">Status</th>
+                  <th class="py-3.5 px-4 text-end">QR Pass</th>
+                </tr>
+              </thead>
+              <tbody id="admBookingsTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: REGISTERED CUSTOMERS DIRECTORY -->
+        <section id="admPanelCustomers" class="hidden space-y-5">
+          <div class="overflow-x-auto rounded-2xl bg-navy-900 border border-slate-800">
+            <table class="w-full text-start text-xs">
+              <thead class="bg-navy-950 text-slate-400 uppercase">
+                <tr>
+                  <th class="py-3.5 px-4 text-start">Customer Name</th>
+                  <th class="py-3.5 px-4 text-start">Email</th>
+                  <th class="py-3.5 px-4 text-start">Phone</th>
+                  <th class="py-3.5 px-4 text-start">Total Reservations</th>
+                </tr>
+              </thead>
+              <tbody id="admCustomersTableBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN ADD / EDIT VEHICLE SUB-MODAL ==================== -->
+  <div id="adminVehicleFormModal" class="fixed inset-0 z-[65] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 text-white space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 id="admVehicleModalTitle" class="font-display font-extrabold text-lg text-rosegold">Add New Vehicle to GashtVIP</h3>
+        <button type="button" onclick="closeAdminVehicleFormModal()" class="p-2 rounded-xl bg-navy-800 text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="admVehicleCrudForm" class="space-y-3.5 text-xs">
+        <input type="hidden" id="crudVehId" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Vehicle Name *</label>
+            <input type="text" id="crudVehName" required placeholder="e.g., Mercedes S500" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Group *</label>
+            <select id="crudVehGroup" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white">
+              <option value="Car">Car</option>
+              <option value="Van">Van</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Sub-Category *</label>
+            <select id="crudVehCat" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white">
+              <option value="Budget">Budget</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Sports">Sports</option>
+              <option value="Electric">Electric</option>
+              <option value="Passenger Van">Passenger Van</option>
+              <option value="VIP & Cargo Van">VIP & Cargo Van</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Daily Rate ($) *</label>
+            <input type="number" id="crudVehPrice" min="10" required value="55" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Seats *</label>
+            <input type="number" id="crudVehSeats" min="2" max="16" required value="5" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Luggage *</label>
+            <input type="number" id="crudVehBags" min="1" max="20" required value="3" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Transmission</label>
+            <select id="crudVehTrans" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white">
+              <option value="Auto">Auto</option>
+              <option value="Manual">Manual</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Fuel</label>
+            <select id="crudVehFuel" class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white">
+              <option value="Petrol">Petrol</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">1. Exterior Image URL *</label>
+            <input type="url" id="crudVehImgExt" required placeholder="https://..." class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">2. Interior Cabin Image URL *</label>
+            <input type="url" id="crudVehImgInt" required placeholder="https://..." class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">3. Wheels & Rims Image URL *</label>
+            <input type="url" id="crudVehImgWhl" required placeholder="https://..." class="w-full rounded-xl bg-navy-800 border border-slate-700 px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeAdminVehicleFormModal()" class="px-4 py-2.5 rounded-xl bg-navy-800 font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-rosegold text-obsidian font-extrabold">Save Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: COMPLETE GASHTVIP ENGINE ==================== -->
+  <script>
+    // 1. 100% TRANSLATIONS (ENGLISH, KURDISH SORANI, ARABIC — NO TURKISH)
+    const TRANSLATIONS = {
+      en: {
+        brandSubtitle: 'Executive Mobility',
+        navHome: 'Home',
+        navFleet: 'Cars & Vans',
+        navList: 'Fleet List',
+        navAirport: 'Airport Transfer',
+        navHow: 'How It Works',
+        navPolicies: 'Policies & FAQ',
+        navMyBookings: 'My Bookings',
+        navSettings: 'Settings',
+        navAdmin: 'Admin',
+        navAdminPortal: 'Admin Portal',
+        btnSignIn: 'Sign In',
+        btnSignOut: 'Sign Out',
+        heroBadge: 'Budget Economy to VIP Luxury Cars, Vans & Airport Shuttles',
+        heroTitle1: 'Elevate Your Journey With',
+        heroDesc: 'Choose from affordable daily budget cars starting at $28/day, rugged 4x4 SUVs, exotic sports cars, 12-seater passenger vans, and VIP airport transfers across Sulaymaniyah, Erbil, Baghdad & Istanbul.',
+        heroCtaFleet: 'Explore 16+ Cars & Vans',
+        heroCtaAirport: 'Book Airport Transfer',
+        statVehicles: 'Cars & Vans',
+        statStarting: 'Starting From',
+        statConcierge: 'Airport & Roadside',
+        searchVehicleType: 'Vehicle Class',
+        optAllFleet: 'All Fleet (28 Vehicles)',
+        optBudget: 'Budget / Economy ($28–$45)',
+        optAllCars: 'All Cars (22)',
+        optAllVans: 'All Vans (6)',
+        optSUV: 'SUV & 4x4',
+        optSports: 'Sports & Luxury',
+        searchPickupHub: 'Pickup Hub',
+        hubSuliCity: 'Sulaymaniyah City Lounge (Salim St)',
+        hubSuliAir: 'Sulaymaniyah International Airport (ISU)',
+        hubErbilAir: 'Erbil International Airport (EBL)',
+        hubBaghdadAir: 'Baghdad International Airport (BGW)',
+        hubHotel: 'Hotel / Doorstep Delivery',
+        hubSameAsPickup: 'Same as Pickup Hub',
+        searchPickupDate: 'Pickup Date',
+        searchReturnDate: 'Return Date',
+        searchBtn: 'Find Vehicle',
+        calHeaderTitle: 'Select Rental Dates',
+        calApplyBtn: 'Apply Dates',
+        fleetTag: 'Complete GashtVIP Garage',
+        fleetTitle: 'Browse Cars, Budget Rides & Vans',
+        fleetDesc: 'Explore 28+ vehicles from economical daily city cars ($28/day) to luxury SUVs, exotic sports coupes, and 12-seater executive vans. Enjoy 10% off 3+ days and 18% off 7+ days.',
+        tabAll: 'All',
+        tabCars: 'Cars',
+        tabVans: 'Vans',
+        sortFeatured: 'Sort: Featured',
+        sortPriceLow: 'Price: Low to High ($28+)',
+        sortPriceHigh: 'Price: High to Low',
+        filterAllCategories: 'All Categories',
+        filterBudget: 'Budget & Economy ($28–$45)',
+        filterSedan: 'Executive Sedans',
+        filterSUV: 'SUV & 4x4',
+        filterSports: 'Sports & Luxury',
+        filterElectric: 'Electric & Hybrid',
+        filterPassengerVan: 'Passenger Vans (7–12 Seats)',
+        filterVipCargoVan: 'VIP & Cargo Vans',
+        showingEstimates: 'Estimated total for',
+        flexibleDates: 'Flexible dates',
+        discount3Days: '3+ Days: 10% OFF',
+        discount7Days: '7+ Days: 18% OFF',
+        perDay: '/ day',
+        seatsUnit: 'seats',
+        bagsUnit: 'bags',
+        availableBadge: 'Available',
+        bookedBadge: 'Booked',
+        bookNowBtn: 'Book Now',
+        quickGalleryBtn: 'Gallery',
+        airportTag: 'Chauffeur & Terminal Meet',
+        airportTitle: 'VIP Airport Transfer Service',
+        airportDesc: 'Arriving at or departing from Sulaymaniyah (ISU), Erbil (EBL), Baghdad (BGW), or Istanbul (IST)? Our uniformed chauffeur awaits in the arrivals hall with a personalized GashtVIP name board, flight tracking, and 60 minutes free wait time.',
+        airportPoint1: 'Live flight radar tracking for early or delayed flights',
+        airportPoint2: 'Meet & Greet inside terminal with VIP name sign',
+        airportPoint3: 'Economy Sedans, Luxury SUVs, or 12-Seater Family Vans',
+        airportFixedRatesTitle: 'Fixed Transparent Transfer Rates',
+        airportOneWayNote: '/ all-inclusive one-way',
+        airportFormTitle: 'Schedule Airport Pickup or Drop-off',
+        authRequiredChip: 'Account Required',
+        lblTransferDir: 'Transfer Direction *',
+        dirPickup: 'Airport Pickup (Arrivals → City/Hotel)',
+        dirDropoff: 'Airport Drop-off (City/Hotel → Departures)',
+        lblSelectAirport: 'Select Airport *',
+        airSuli: 'Sulaymaniyah International Airport (ISU)',
+        airErbil: 'Erbil International Airport (EBL)',
+        airBaghdad: 'Baghdad International Airport (BGW)',
+        airIst: 'Istanbul Airport (IST)',
+        lblPassengerName: 'Passenger Name *',
+        lblFlightNum: 'Flight Number *',
+        lblSignText: 'Terminal Sign Text',
+        phSignText: 'Name on welcome board',
+        lblFlightDate: 'Flight Date *',
+        lblPickupTime: 'Pickup Time *',
+        lblHotelAddress: 'Hotel / Address *',
+        lblTransferClass: 'Select Transfer Vehicle Class',
+        btnConfirmAirportQr: 'Confirm Airport Transfer & Generate QR',
+        howTag: 'Simple & Transparent',
+        howTitle: 'How GashtVIP Works',
+        step1Title: 'Create Account & Choose Vehicle',
+        step1Desc: 'Sign in or register in seconds, browse exterior, interior cabin, and wheel photos, and select your car, van, or airport ride.',
+        step2Title: 'Customize Pickup & Dates',
+        step2Desc: 'Pick your hub from our dropdown options, set pickup & return dates for automatic multi-day discounts, and add extras.',
+        step3Title: 'Get Instant QR Pass & Drive',
+        step3Desc: 'Receive a scannable GashtVIP Digital Booking Pass with QR verification for rapid terminal or lounge pickup.',
+        faqTag: 'Clear Rental Terms',
+        faqTitle: 'Rental Policies & Frequently Asked Questions',
+        faqSubtitle: 'Everything you need to know before reserving your GashtVIP vehicle or airport transfer.',
+        footerRights: '© 2026 GashtVIP Mobility. All rights reserved.',
+        authGateTag: 'GashtVIP Member Access',
+        authTitle: 'Sign In or Create Account',
+        authGateSubtitle: 'Please sign in or register an account to complete your car rental or airport transfer booking and generate your QR pass.',
+        tabSignIn: 'Sign In',
+        tabRegister: 'Register',
+        lblEmail: 'Email *',
+        lblPassword: 'Password *',
+        lblFullName: 'Full Name *',
+        lblPhone: 'Phone Number *',
+        btnCreateAccount: 'Create Account & Continue',
+        btnDemoCustomer: '1-Click Demo Customer Login',
+        angleExterior: 'Exterior',
+        angleInterior: 'Interior Cabin',
+        angleWheels: 'Wheels & Rims',
+        lblPickupHub: 'Pickup Hub *',
+        lblDropoffHub: 'Drop-off Hub *',
+        lblLicense: "Driver's License ID *",
+        lblExtrasPerDay: 'Optional Extras (Per Day)',
+        extInsurance: 'Full VIP Insurance',
+        extChauffeur: 'Professional Chauffeur',
+        extChildSeat: 'Child Safety Seat',
+        extUnlimited: 'Unlimited Mileage',
+        lblNotesOptional: 'Special Notes (Optional)',
+        phNotes: 'Flight number, hotel address, or special requests...',
+        sumBase: 'Base Rate',
+        sumDiscount: 'Multi-Day Discount',
+        sumExtras: 'Selected Add-ons',
+        sumTotal: 'Grand Total',
+        btnCompleteBookingQr: 'Confirm Reservation & Generate QR Pass',
+        qrConfirmedBadge: 'GashtVIP Digital Booking Pass',
+        qrScanText: 'Present this scannable QR code at the GashtVIP terminal desk or lounge for instant key handover.',
+        btnPrintPass: 'Print / Save Pass',
+        btnDone: 'Done',
+        myBookingsTag: 'Member Reservations',
+        myBookingsTitle: 'My Bookings & QR Passes',
+        settingsTitle: 'App & Website Settings',
+        settingsLangTitle: 'Language & Direction',
+        settingsLangNote: 'English (LTR), Kurdish Sorani (RTL), Arabic (RTL)',
+        settingsThemeTitle: 'Appearance Theme',
+        settingsThemeNote: 'Dark Obsidian & Navy or Light Mode',
+        btnToggleTheme: 'Switch Theme',
+        settingsResetTitle: 'Reset Demo Data',
+        settingsResetNote: 'Restore default 28 GashtVIP vehicles & clear bookings',
+        btnResetData: 'Reset',
+        adminLoginTitle: 'Admin Command Center',
+        admTabOverview: 'Analytics & Overview',
+        admTabFleet: 'Fleet Management',
+        admTabBookings: 'Reservations',
+        admTabCustomers: 'Customers Directory',
+        toastLoginRequired: 'Please sign in or register first before booking a vehicle or airport transfer.',
+        toastWelcomeBack: 'Welcome back to GashtVIP! Resuming your reservation...',
+        toastBookingDone: 'Reservation confirmed! Your GashtVIP QR Pass is ready.',
+        toastAirportDone: 'Airport transfer confirmed! Your QR Pass is ready.',
+      },
+      ku: {
+        brandSubtitle: 'گواستنەوەی شاهانە و تایبەت',
+        navHome: 'سەرەکی',
+        navFleet: 'ئۆتۆمبێل و ڤان',
+        navList: 'لیستی ئۆتۆمبێل',
+        navAirport: 'گواستنەوەی فڕۆکەخانە',
+        navHow: 'چۆن کار دەکات',
+        navPolicies: 'ڕێنمایی و پرسیارەکان',
+        navMyBookings: 'داواکارییەکانم',
+        navSettings: 'ڕێکخستنەکان',
+        navAdmin: 'بەڕێوەبەر',
+        navAdminPortal: 'پۆرتاڵی بەڕێوەبەر',
+        btnSignIn: 'چوونەژوورەوە',
+        btnSignOut: 'چوونەدەرەوە',
+        heroBadge: 'لە ئۆتۆمبێلی ئابوورییەوە تا شاهانە، ڤان و گواستنەوەی فڕۆکەخانە',
+        heroTitle1: 'گەشتەکەت بەرز بکەرەوە لەگەڵ',
+        heroDesc: 'ئۆتۆمبێلی ئابووری لە ٢٨ دۆلارەوە بۆ هەر ڕۆژێک، جێبی دەبل ئەکسڵ، ئۆتۆمبێلی وەرزشی، ڤانی ١٢ نەفەری، و گواستنەوەی فڕۆکەخانە هەڵبژێرە لە سلێمانی، هەولێر، بەغداد و ئەستەنبوڵ.',
+        heroCtaFleet: 'بینینی ١٦+ ئۆتۆمبێل و ڤان',
+        heroCtaAirport: 'داواکردنی گواستنەوەی فڕۆکەخانە',
+        statVehicles: 'ئۆتۆمبێل و ڤان',
+        statStarting: 'دەستپێک لە',
+        statConcierge: 'فڕۆکەخانە و ڕێگاوبان',
+        searchVehicleType: 'جۆری ئۆتۆمبێل',
+        optAllFleet: 'هەموو لیستەکە (٢٨ ئۆتۆمبێل)',
+        optBudget: 'ئابووری / هەرزان (٢٨$ – ٤٥$)',
+        optAllCars: 'هەموو ئۆتۆمبێلەکان (٢٢)',
+        optAllVans: 'هەموو ڤانەکان (٦)',
+        optSUV: 'جێب و دەبل ئەکسڵ',
+        optSports: 'وەرزشی و شاهانە',
+        searchPickupHub: 'شوێنی وەرگرتن',
+        hubSuliCity: 'ئۆفیسی ناوەندی سلێمانی (شەقامی سالم)',
+        hubSuliAir: 'فڕۆکەخانەی نێودەوڵەتی سلێمانی (ISU)',
+        hubErbilAir: 'فڕۆکەخانەی نێودەوڵەتی هەولێر (EBL)',
+        hubBaghdadAir: 'فڕۆکەخانەی نێودەوڵەتی بەغداد (BGW)',
+        hubHotel: 'گەیاندن بۆ هۆتێل / بەردەم ماڵ',
+        hubSameAsPickup: 'هەمان شوێنی وەرگرتن',
+        searchPickupDate: 'بەرواری وەرگرتن',
+        searchReturnDate: 'بەرواری گەڕاندنەوە',
+        searchBtn: 'دۆزینەوەی ئۆتۆمبێل',
+        calHeaderTitle: 'دیاریکردنی بەروارەکانی بەکرێگرتن',
+        calApplyBtn: 'جێبەجێکردنی بەروارەکان',
+        fleetTag: 'گەراجی تەواوی GashtVIP',
+        fleetTitle: 'گەڕان بەناو ئۆتۆمبێل و ڤانەکاندا',
+        fleetDesc: 'زیاتر لە ٢٨ ئۆتۆمبێل ببینە لە ئۆتۆمبێلی ئابووری ڕۆژانە (٢٨$/ڕۆژ) تا جێبی شاهانە، کارەبایی، و ڤانی ١٢ نەفەری. ١٠٪ داشکاندن بۆ ٣ ڕۆژ یان زیاتر و ١٨٪ بۆ ٧ ڕۆژ یان زیاتر.',
+        tabAll: 'هەموو',
+        tabCars: 'ئۆتۆمبێل',
+        tabVans: 'ڤان',
+        sortFeatured: 'ڕێکخستن: هەڵبژێردراو',
+        sortPriceLow: 'نرخ: کەمترین بۆ زۆرترین (٢٨$+)',
+        sortPriceHigh: 'نرخ: زۆرترین بۆ کەمترین',
+        filterAllCategories: 'هەموو بەشەکان',
+        filterBudget: 'ئابووری و هەرزان (٢٨$ – ٤٥$)',
+        filterSedan: 'سیدانی شاهانە',
+        filterSUV: 'جێب و دەبل ئەکسڵ',
+        filterSports: 'وەرزشی و تایبەت',
+        filterElectric: 'کارەبایی و هایبرید',
+        filterPassengerVan: 'ڤانی نەفەرهەڵگر (٧–١٢ نەفەر)',
+        filterVipCargoVan: 'ڤانی VIP و بارهەڵگر',
+        showingEstimates: 'نرخی خەمڵێنراو بۆ',
+        flexibleDates: 'بەرواری گونجاو',
+        discount3Days: '٣+ ڕۆژ: ١٠٪ داشکاندن',
+        discount7Days: '٧+ ڕۆژ: ١٨٪ داشکاندن',
+        perDay: '/ ڕۆژ',
+        seatsUnit: 'نەفەر',
+        bagsUnit: 'جانتا',
+        availableBadge: 'بەردەستە',
+        bookedBadge: 'گیراوە',
+        bookNowBtn: 'ئێستا داوای بکە',
+        quickGalleryBtn: 'وێنەکان',
+        airportTag: 'شۆفێر و پێشوازی لە فڕۆکەخانە',
+        airportTitle: 'خزمەتگوزاری گواستنەوەی فڕۆکەخانە',
+        airportDesc: 'گەیشتن یان ڕۆیشتن لە سلێمانی (ISU)، هەولێر (EBL)، بەغداد (BGW)، یان ئەستەنبوڵ (IST)؟ شۆفێرەکەمان بە تابلۆی ناوی GashtVIP لە هۆڵی پێشوازی چاوەڕوانت دەکات لەگەڵ چاودێری گەشت و ٦٠ خولەک چاوەڕوانی بێبەرامبەر.',
+        airportPoint1: 'چاودێری ڕاستەوخۆی گەشتی فڕۆکە بۆ دواکەوتن یان زوو گەیشتن',
+        airportPoint2: 'پێشوازی ناو فڕۆکەخانە بە تابلۆی ناوی تایبەت',
+        airportPoint3: 'سیدانی ئابووری، جێبی شاهانە، یان ڤانی خێزانی ١٢ نەفەری',
+        airportFixedRatesTitle: 'نرخی جێگیر و ڕوونی گواستنەوە',
+        airportOneWayNote: '/ یەک لایە بە هەموو خزمەتگوزارییەکانەوە',
+        airportFormTitle: 'تۆمارکردنی وەرگرتن یان گەیاندنی فڕۆکەخانە',
+        authRequiredChip: 'هەژمار پێویستە',
+        lblTransferDir: 'ئاڕاستەی گواستنەوە *',
+        dirPickup: 'وەرگرتن لە فڕۆکەخانە (فڕۆکەخانە → شار/هۆتێل)',
+        dirDropoff: 'گەیاندن بۆ فڕۆکەخانە (شار/هۆتێل → فڕۆکەخانە)',
+        lblSelectAirport: 'فڕۆکەخانە هەڵبژێرە *',
+        airSuli: 'فڕۆکەخانەی نێودەوڵەتی سلێمانی (ISU)',
+        airErbil: 'فڕۆکەخانەی نێودەوڵەتی هەولێر (EBL)',
+        airBaghdad: 'فڕۆکەخانەی نێودەوڵەتی بەغداد (BGW)',
+        airIst: 'فڕۆکەخانەی ئەستەنبوڵ (IST)',
+        lblPassengerName: 'ناوی گەشتیار *',
+        lblFlightNum: 'ژمارەی گەشتی فڕۆکە *',
+        lblSignText: 'نووسینی سەر تابلۆی پێشوازی',
+        phSignText: 'ناو لەسەر تابلۆی پێشوازی',
+        lblFlightDate: 'بەرواری گەشت *',
+        lblPickupTime: 'کاتی وەرگرتن *',
+        lblHotelAddress: 'هۆتێل / ناونیشان *',
+        lblTransferClass: 'جۆری ئۆتۆمبێلی گواستنەوە هەڵبژێرە',
+        btnConfirmAirportQr: 'دڵنیاکردنەوەی گواستنەوە و دروستکردنی QR',
+        howTag: 'ئاسان و ڕوون',
+        howTitle: 'GashtVIP چۆن کار دەکات',
+        step1Title: 'هەژمار دروست بکە و ئۆتۆمبێل هەڵبژێرە',
+        step1Desc: 'لە چەند چرکەیەکدا بچۆ ژوورەوە یان خۆت تۆمار بکە، وێنەی دەرەوە و ناوەوە و تایەکانی ئۆتۆمبێل ببینە.',
+        step2Title: 'شوێنی وەرگرتن و بەروار دیاری بکە',
+        step2Desc: 'شوێنی وەرگرتن لە لیستەکە هەڵبژێرە، بەرواری وەرگرتن و گەڕاندنەوە دابنێ بۆ داشکاندنی خودکار.',
+        step3Title: 'کارتی خێرای QR وەربگرە',
+        step3Desc: 'کارتی دیجیتاڵی GashtVIP بە کۆدی QR وەربگرە بۆ وەرگرتنی خێرای کلیل لە فڕۆکەخانە یان ئۆفیس.',
+        faqTag: 'مەرج و ڕێنماییە ڕوونەکان',
+        faqTitle: 'ڕێنماییەکانی بەکرێگرتن و پرسیارە باوەکان',
+        faqSubtitle: 'هەموو ئەو زانیاریانەی پێویستە بیزانیت پێش داواکردنی ئۆتۆمبێل یان گواستنەوەی فڕۆکەخانە.',
+        footerRights: '© ٢٠٢٦ GashtVIP. هەموو مافێک پارێزراوە.',
+        authGateTag: 'چوونەژوورەوەی ئەندامانی GashtVIP',
+        authTitle: 'چوونەژوورەوە یان دروستکردنی هەژمار',
+        authGateSubtitle: 'تکایە سەرەتا بچۆ ژوورەوە یان هەژمارێک دروست بکە بۆ تەواوکردنی داواکاری ئۆتۆمبێل یان فڕۆکەخانە و وەرگرتنی کۆدی QR.',
+        tabSignIn: 'چوونەژوورەوە',
+        tabRegister: 'تۆمارکردن',
+        lblEmail: 'ئیمەیڵ *',
+        lblPassword: 'وشەی نهێنی *',
+        lblFullName: 'ناوی تەواو *',
+        lblPhone: 'ژمارەی مۆبایل *',
+        btnCreateAccount: 'دروستکردنی هەژمار و بەردەوامبوون',
+        btnDemoCustomer: 'چوونەژوورەوەی خێرای کڕیاری تاقیکاری',
+        angleExterior: 'دەرەوە',
+        angleInterior: 'ناوەوەی کابینە',
+        angleWheels: 'تایە و ویڵەکان',
+        lblPickupHub: 'شوێنی وەرگرتن *',
+        lblDropoffHub: 'شوێنی گەڕاندنەوە *',
+        lblLicense: 'ژمارەی مۆڵەتی شۆفێری *',
+        lblExtrasPerDay: 'خزمەتگوزاری زیادە (بۆ هەر ڕۆژێک)',
+        extInsurance: 'دڵنیایی تەواوی VIP',
+        extChauffeur: 'شۆفێری تایبەت',
+        extChildSeat: 'کورسی منداڵ',
+        extUnlimited: 'کیلۆمەتری بێسنوور',
+        lblNotesOptional: 'تێبینی تایبەت (ئارەزوومەندانە)',
+        phNotes: 'ژمارەی گەشت، ناونیشانی هۆتێل، یان هەر داواکارییەک...',
+        sumBase: 'کرێی بنەڕەتی',
+        sumDiscount: 'داشکاندنی چەند ڕۆژە',
+        sumExtras: 'زیادکراوە هەڵبژێردراوەکان',
+        sumTotal: 'کۆی گشتی نرخ',
+        btnCompleteBookingQr: 'دڵنیاکردنەوەی داواکاری و دروستکردنی کارتی QR',
+        qrConfirmedBadge: 'کارتی دیجیتاڵی داواکاری GashtVIP',
+        qrScanText: 'ئەم کۆدی QR پیشان بدە لە مێزی فڕۆکەخانە یان ئۆفیسی GashtVIP بۆ وەرگرتنی خێرای کلیل.',
+        btnPrintPass: 'چاپکردن / پاشەکەوتکردن',
+        btnDone: 'تەواو',
+        myBookingsTag: 'داواکاری ئەندامان',
+        myBookingsTitle: 'داواکارییەکانم و کارتەکانی QR',
+        settingsTitle: 'ڕێکخستنەکانی بەرنامە و ماڵپەڕ',
+        settingsLangTitle: 'زمان و ئاڕاستە',
+        settingsLangNote: 'ئینگلیزی (LTR)، کوردی سۆرانی (RTL)، عەرەبی (RTL)',
+        settingsThemeTitle: 'ڕەنگی ڕووکار',
+        settingsThemeNote: 'شێوازی تاریک یان ڕووناک',
+        btnToggleTheme: 'گۆڕینی ڕووکار',
+        settingsResetTitle: 'گەڕاندنەوەی داتای تاقیکاری',
+        settingsResetNote: 'گەڕاندنەوەی ٢٨ ئۆتۆمبێلەکەی GashtVIP و سڕینەوەی داواکارییەکان',
+        btnResetData: 'نوێکردنەوە',
+        adminLoginTitle: 'سەنتەری کۆنترۆڵی بەڕێوەبەر',
+        admTabOverview: 'شیکاری و پوختە',
+        admTabFleet: 'بەڕێوەبردنی ئۆتۆمبێلەکان',
+        admTabBookings: 'داواکارییەکان',
+        admTabCustomers: 'لیستی کڕیاران',
+        toastLoginRequired: 'تکایە سەرەتا بچۆ ژوورەوە یان خۆت تۆمار بکە پێش داواکردنی ئۆتۆمبێل یان فڕۆکەخانە.',
+        toastWelcomeBack: 'بەخێربێیتەوە بۆ GashtVIP! گەڕانەوە بۆ داواکارییەکەت...',
+        toastBookingDone: 'داواکاری دڵنیاکرایەوە! کارتی QR GashtVIP ئامادەیە.',
+        toastAirportDone: 'گواستنەوەی فڕۆکەخانە دڵنیاکرایەوە! کارتی QR ئامادەیە.',
+      },
+      ar: {
+        brandSubtitle: 'تنقل تنفيذي فاخر',
+        navHome: 'الرئيسية',
+        navFleet: 'السيارات والفان',
+        navList: 'قائمة الأسطول',
+        navAirport: 'نقل المطار',
+        navHow: 'كيف يعمل',
+        navPolicies: 'السياسات والأسئلة',
+        navMyBookings: 'حجوزاتي',
+        navSettings: 'الإعدادات',
+        navAdmin: 'الإدارة',
+        navAdminPortal: 'بوابة الإدارة',
+        btnSignIn: 'تسجيل الدخول',
+        btnSignOut: 'تسجيل الخروج',
+        heroBadge: 'من الاقتصادية إلى السيارات الفاخرة والفان وتوصيل المطار',
+        heroTitle1: 'ارتقِ برحلتك مع',
+        heroDesc: 'اختر من سيارات اقتصادية تبدأ من 28$/يوم، دفع رباعي SUV، سيارات رياضية، فان 12 راكباً، وتوصيل المطار VIP في السليمانية وأربيل وبغداد وإسطنبول.',
+        heroCtaFleet: 'استكشف 16+ سيارة وفان',
+        heroCtaAirport: 'احجز نقل المطار',
+        statVehicles: 'سيارات وفان',
+        statStarting: 'يبدأ من',
+        statConcierge: 'المطار والطريق',
+        searchVehicleType: 'فئة المركبة',
+        optAllFleet: 'كل الأسطول (28 مركبة)',
+        optBudget: 'اقتصادية / ميزانية (28$–45$)',
+        optAllCars: 'كل السيارات (22)',
+        optAllVans: 'كل الفان (6)',
+        optSUV: 'SUV ودفع رباعي',
+        optSports: 'رياضية وفاخرة',
+        searchPickupHub: 'نقطة الاستلام',
+        hubSuliCity: 'مكتب وسط السليمانية (شارع سالم)',
+        hubSuliAir: 'مطار السليمانية الدولي (ISU)',
+        hubErbilAir: 'مطار أربيل الدولي (EBL)',
+        hubBaghdadAir: 'مطار بغداد الدولي (BGW)',
+        hubHotel: 'توصيل إلى الفندق / المنزل',
+        hubSameAsPickup: 'نفس نقطة الاستلام',
+        searchPickupDate: 'تاريخ الاستلام',
+        searchReturnDate: 'تاريخ الإرجاع',
+        searchBtn: 'ابحث عن مركبة',
+        calHeaderTitle: 'اختر تواريخ الاستئجار',
+        calApplyBtn: 'تطبيق التواريخ',
+        fleetTag: 'أسطول GashtVIP الكامل',
+        fleetTitle: 'تصفح السيارات والفان',
+        fleetDesc: 'استكشف أكثر من 28 مركبة من السيارات الاقتصادية اليومية (28$/يوم) إلى SUV الفاخرة والكهربائية وفان 12 راكباً. خصم 10% لـ 3+ أيام و18% لـ 7+ أيام.',
+        tabAll: 'الكل',
+        tabCars: 'سيارات',
+        tabVans: 'فان',
+        sortFeatured: 'الترتيب: المميزة',
+        sortPriceLow: 'السعر: من الأقل إلى الأعلى (28$+)',
+        sortPriceHigh: 'السعر: من الأعلى إلى الأقل',
+        filterAllCategories: 'كل الفئات',
+        filterBudget: 'اقتصادية وميزانية (28$–45$)',
+        filterSedan: 'سيدان تنفيذية',
+        filterSUV: 'SUV ودفع رباعي',
+        filterSports: 'رياضية وفاخرة',
+        filterElectric: 'كهربائية وهجينة',
+        filterPassengerVan: 'فان ركاب (7–12 مقعد)',
+        filterVipCargoVan: 'فان VIP وبضائع',
+        showingEstimates: 'السعر التقديري لـ',
+        flexibleDates: 'تواريخ مرنة',
+        discount3Days: '3+ أيام: خصم 10%',
+        discount7Days: '7+ أيام: خصم 18%',
+        perDay: '/ يوم',
+        seatsUnit: 'مقاعد',
+        bagsUnit: 'حقائب',
+        availableBadge: 'متاح',
+        bookedBadge: 'محجوز',
+        bookNowBtn: 'احجز الآن',
+        quickGalleryBtn: 'المعرض',
+        airportTag: 'سائق واستقبال المطار',
+        airportTitle: 'خدمة نقل المطار VIP',
+        airportDesc: 'قادم أو مغادر عبر السليمانية (ISU) أو أربيل (EBL) أو بغداد (BGW) أو إسطنبول (IST)؟ سائقنا بانتظارك بلوحة GashtVIP مع متابعة الرحلة و60 دقيقة انتظار مجانية.',
+        airportPoint1: 'متابعة مباشرة للرحلات المبكرة أو المتأخرة',
+        airportPoint2: 'استقبال داخل الصالة بلوحة باسمك',
+        airportPoint3: 'سيدان اقتصادية، SUV فاخرة، أو فان عائلي 12 مقعداً',
+        airportFixedRatesTitle: 'أسعار نقل ثابتة وواضحة',
+        airportOneWayNote: '/ شامل اتجاه واحد',
+        airportFormTitle: 'جدولة استقبال أو توصيل المطار',
+        authRequiredChip: 'يتطلب حساباً',
+        lblTransferDir: 'اتجاه النقل *',
+        dirPickup: 'استقبال من المطار (الوصول ← المدينة/الفندق)',
+        dirDropoff: 'توصيل إلى المطار (المدينة/الفندق ← المغادرة)',
+        lblSelectAirport: 'اختر المطار *',
+        airSuli: 'مطار السليمانية الدولي (ISU)',
+        airErbil: 'مطار أربيل الدولي (EBL)',
+        airBaghdad: 'مطار بغداد الدولي (BGW)',
+        airIst: 'مطار إسطنبول (IST)',
+        lblPassengerName: 'اسم المسافر *',
+        lblFlightNum: 'رقم الرحلة *',
+        lblSignText: 'نص لوحة الاستقبال',
+        phSignText: 'الاسم على لوحة الترحيب',
+        lblFlightDate: 'تاريخ الرحلة *',
+        lblPickupTime: 'وقت الاستلام *',
+        lblHotelAddress: 'الفندق / العنوان *',
+        lblTransferClass: 'اختر فئة مركبة النقل',
+        btnConfirmAirportQr: 'تأكيد نقل المطار وإنشاء QR',
+        howTag: 'بسيط وواضح',
+        howTitle: 'كيف يعمل GashtVIP',
+        step1Title: 'أنشئ حساباً واختر المركبة',
+        step1Desc: 'سجل الدخول أو أنشئ حساباً في ثوانٍ، واستعرض صور الخارج والمقصورة الداخلية والعجلات.',
+        step2Title: 'حدد الاستلام والتواريخ',
+        step2Desc: 'اختر نقطة الاستلام من القائمة المنسدلة وحدد التواريخ للحصول على خصومات الأيام المتعددة تلقائياً.',
+        step3Title: 'احصل على بطاقة QR فورية',
+        step3Desc: 'استلم بطاقة حجز GashtVIP الرقمية برمز QR لاستلام المفتاح فوراً في المطار أو المكتب.',
+        faqTag: 'شروط تأجير واضحة',
+        faqTitle: 'سياسات التأجير والأسئلة الشائعة',
+        faqSubtitle: 'كل ما تحتاج معرفته قبل حجز مركبتك أو خدمة نقل المطار من GashtVIP.',
+        footerRights: '© 2026 GashtVIP. جميع الحقوق محفوظة.',
+        authGateTag: 'دخول أعضاء GashtVIP',
+        authTitle: 'تسجيل الدخول أو إنشاء حساب',
+        authGateSubtitle: 'يرجى تسجيل الدخول أو إنشاء حساب لإتمام حجز السيارة أو نقل المطار وإصدار بطاقة QR.',
+        tabSignIn: 'تسجيل الدخول',
+        tabRegister: 'حساب جديد',
+        lblEmail: 'البريد الإلكتروني *',
+        lblPassword: 'كلمة المرور *',
+        lblFullName: 'الاسم الكامل *',
+        lblPhone: 'رقم الهاتف *',
+        btnCreateAccount: 'إنشاء حساب والمتابعة',
+        btnDemoCustomer: 'دخول تجريبي سريع للعميل',
+        angleExterior: 'الخارج',
+        angleInterior: 'المقصورة الداخلية',
+        angleWheels: 'العجلات والجنوط',
+        lblPickupHub: 'نقطة الاستلام *',
+        lblDropoffHub: 'نقطة التسليم *',
+        lblLicense: 'رقم رخصة القيادة *',
+        lblExtrasPerDay: 'إضافات اختيارية (يومياً)',
+        extInsurance: 'تأمين VIP شامل',
+        extChauffeur: 'سائق محترف',
+        extChildSeat: 'مقعد أطفال',
+        extUnlimited: 'مسافة غير محدودة',
+        lblNotesOptional: 'ملاحظات خاصة (اختياري)',
+        phNotes: 'رقم الرحلة، عنوان الفندق، أو أي طلب خاص...',
+        sumBase: 'السعر الأساسي',
+        sumDiscount: 'خصم الأيام المتعددة',
+        sumExtras: 'الإضافات المختارة',
+        sumTotal: 'المجموع الكلي',
+        btnCompleteBookingQr: 'تأكيد الحجز وإصدار بطاقة QR',
+        qrConfirmedBadge: 'بطاقة حجز GashtVIP الرقمية',
+        qrScanText: 'أبرز رمز QR هذا في مكتب المطار أو صالة GashtVIP لاستلام المفتاح فوراً.',
+        btnPrintPass: 'طباعة / حفظ البطاقة',
+        btnDone: 'تم',
+        myBookingsTag: 'حجوزات الأعضاء',
+        myBookingsTitle: 'حجوزاتي وبطاقات QR',
+        settingsTitle: 'إعدادات التطبيق والموقع',
+        settingsLangTitle: 'اللغة والاتجاه',
+        settingsLangNote: 'الإنجليزية (LTR)، الكردية السورانية (RTL)، العربية (RTL)',
+        settingsThemeTitle: 'المظهر',
+        settingsThemeNote: 'الوضع الليلي الكحلي أو النهاري',
+        btnToggleTheme: 'تبديل المظهر',
+        settingsResetTitle: 'إعادة ضبط البيانات التجريبية',
+        settingsResetNote: 'استعادة مركبات GashtVIP الـ 28 ومسح الحجوزات',
+        btnResetData: 'إعادة الضبط',
+        adminLoginTitle: 'مركز تحكم الإدارة',
+        admTabOverview: 'التحليلات والملخص',
+        admTabFleet: 'إدارة الأسطول',
+        admTabBookings: 'الحجوزات',
+        admTabCustomers: 'سجل العملاء',
+        toastLoginRequired: 'يرجى تسجيل الدخول أو إنشاء حساب أولاً قبل حجز سيارة أو نقل مطار.',
+        toastWelcomeBack: 'مرحباً بك في GashtVIP! جاري استكمال حجزك...',
+        toastBookingDone: 'تم تأكيد الحجز! بطاقة GashtVIP QR جاهزة.',
+        toastAirportDone: 'تم تأكيد نقل المطار! بطاقة QR جاهزة.',
+      }
+    };
+
+    // 2. POLICIES & FAQ ACCORDION DATA (EN, KU, AR)
+    const FAQ_ITEMS = [
+      {
+        q: {
+          en: '1. What documents and minimum age are required to rent a car?',
+          ku: '١. چ بەڵگەنامەیەک و کەمترین تەمەن پێویستە بۆ بەکرێگرتنی ئۆتۆمبێل؟',
+          ar: '1. ما هي المستندات والحد الأدنى للعمر المطلوب لاستئجار سيارة؟'
+        },
+        a: {
+          en: 'Drivers must be at least 21 years old (25+ for exotic sports cars) with a valid national or international driver’s license held for at least 1 year and a valid passport or national ID.',
+          ku: 'شۆفێر دەبێت تەمەنی لانیکەم ٢١ ساڵ بێت (٢٥+ ساڵ بۆ ئۆتۆمبێلە وەرزشییە تایبەتەکان) لەگەڵ مۆڵەتی شۆفێری کارا بۆ ماوەی لانیکەم ١ ساڵ و پاسپۆرت یان کارتی نیشتمانی.',
+          ar: 'يجب أن يكون عمر السائق 21 عاماً على الأقل (25+ للسيارات الرياضية الفاخرة) مع رخصة قيادة سارية لمدة سنة على الأقل وجواز سفر أو هوية وطنية.'
+        }
+      },
+      {
+        q: {
+          en: '2. How do fuel policy and daily mileage limits work?',
+          ku: '٢. سیاسەتی سووتەمەنی و سنووری کیلۆمەتری ڕۆژانە چۆنە؟',
+          ar: '2. كيف تعمل سياسة الوقود وحدود المسافة اليومية؟'
+        },
+        a: {
+          en: 'All GashtVIP vehicles operate on a Same-to-Same fuel policy. Standard rentals include 250 km/day, or you can select Unlimited Mileage (+$12/day) during checkout.',
+          ku: 'هەموو ئۆتۆمبێلەکانی GashtVIP بە سیستەمی وەرگرتن و گەڕاندنەوەی هەمان ئاستی بەنزین کار دەکەن. کرێی ئاسایی ٢٥٠ کم/ڕۆژ لەخۆدەگرێت، یان دەتوانیت کیلۆمەتری بێسنوور (+١٢$/ڕۆژ) هەڵبژێریت.',
+          ar: 'تعمل جميع مركبات GashtVIP بنظام استلام وإرجاع نفس مستوى الوقود. يشمل الإيجار القياسي 250 كم/يوم، أو يمكنك اختيار مسافة غير محدودة (+12$/يوم).'
+        }
+      },
+      {
+        q: {
+          en: '3. What happens if my flight is delayed for an Airport Transfer?',
+          ku: '٣. چی ڕوودەدات ئەگەر گەشتی فڕۆکەکەم دوابکەوێت لە کاتی گواستنەوەی فڕۆکەخانە؟',
+          ar: '3. ماذا يحدث إذا تأخرت رحلتي الجوية في خدمة نقل المطار؟'
+        },
+        a: {
+          en: 'We monitor live flight radar using your flight number. Your chauffeur automatically adjusts pickup time and includes 60 minutes of complimentary waiting time after landing.',
+          ku: 'ئێمە لە ڕێگەی ژمارەی گەشتەکەتەوە چاودێری ڕاستەوخۆی فڕۆکە دەکەین. شۆفێرەکەت بە شێوەیەکی خودکار کاتی وەرگرتن دەگۆڕێت و ٦٠ خولەک چاوەڕوانی بێبەرامبەرت هەیە.',
+          ar: 'نراقب حركة الطيران مباشرة باستخدام رقم رحلتك. يقوم السائق بتعديل وقت الاستقبال تلقائياً ويشمل ذلك 60 دقيقة انتظار مجانية بعد الهبوط.'
+        }
+      },
+      {
+        q: {
+          en: '4. Is insurance included, and can I cancel or modify my booking?',
+          ku: '٤. ئایا دڵنیایی لەگەڵدایە، و دەتوانم داواکارییەکەم هەڵبوەشێنمەوە یان بیگۆڕم؟',
+          ar: '4. هل التأمين مشمول، وهل يمكنني إلغاء أو تعديل حجزي؟'
+        },
+        a: {
+          en: 'Basic third-party insurance is included free on every vehicle, and Full VIP Zero-Deductible Insurance is available for +$15/day. Free cancellation is available up to 24 hours before pickup.',
+          ku: 'دڵنیایی بنەڕەتی بەخۆڕایی لەسەر هەموو ئۆتۆمبێلێک هەیە، و دڵنیایی تەواوی VIP بە +١٥$/ڕۆژ بەردەستە. هەڵوەشاندنەوەی بێبەرامبەر تا ٢٤ کاتژمێر پێش کاتی وەرگرتن بەردەستە.',
+          ar: 'التأمين الأساسي مشمول مجاناً مع كل مركبة، ويتوفر تأمين VIP الشامل مقابل +15$/يوم. الإلغاء المجاني متاح قبل 24 ساعة من موعد الاستلام.'
+        }
+      }
+    ];
+
+    // 3. 16 VEHICLES WITH 3 GALLERY ANGLES EACH (EXTERIOR, INTERIOR CABIN, WHEELS & RIMS)
+    const SHARED_INTERIORS = {
+      luxury: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+      modern: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80',
+      van: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+      wheelSport: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80',
+      wheelSuv: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80'
+    };
+
+    const INITIAL_VEHICLES = [
+      { id: 'gv-1', name: 'Kia Picanto 2024', group: 'Car', category: 'Budget', price: 28, seats: 4, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-2', name: 'Hyundai Accent 2024', group: 'Car', category: 'Budget', price: 34, seats: 5, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-3', name: 'Toyota Corolla LE 2024', group: 'Car', category: 'Budget', price: 42, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Hybrid', available: true, featured: false, image: 'https://images.unsplash.com/photo-1623869675781-80aa31012a5a?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-4', name: 'Nissan Sunny 2024', group: 'Car', category: 'Budget', price: 32, seats: 5, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-5', name: 'Mercedes-Benz E-Class', group: 'Car', category: 'Sedan', price: 95, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-6', name: 'Toyota Camry Hybrid', group: 'Car', category: 'Sedan', price: 65, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Hybrid', available: true, featured: false, image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-7', name: 'Range Rover Autobiography', group: 'Car', category: 'SUV', price: 175, seats: 5, bags: 4, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-8', name: 'Toyota Land Cruiser GXR', group: 'Car', category: 'SUV', price: 140, seats: 7, bags: 5, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-9', name: 'Jeep Wrangler Rubicon 4x4', group: 'Car', category: 'SUV', price: 110, seats: 4, bags: 3, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-10', name: 'Porsche 911 Carrera', group: 'Car', category: 'Sports', price: 240, seats: 4, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-11', name: 'BMW M4 Competition', group: 'Car', category: 'Sports', price: 195, seats: 4, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-12', name: 'Tesla Model 3 Performance', group: 'Car', category: 'Electric', price: 115, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Electric', available: true, featured: false, image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-13', name: 'Mercedes-Benz V-Class VIP', group: 'Van', category: 'VIP & Cargo Van', price: 165, seats: 8, bags: 7, transmission: 'Auto', fuel: 'Diesel', available: true, featured: true, image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-14', name: 'Hyundai Staria 9-Seater', group: 'Van', category: 'Passenger Van', price: 110, seats: 9, bags: 6, transmission: 'Auto', fuel: 'Diesel', available: true, featured: false, image: 'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-15', name: 'Toyota HiAce 12-Seater Shuttle', group: 'Van', category: 'Passenger Van', price: 120, seats: 12, bags: 10, transmission: 'Manual', fuel: 'Diesel', available: true, featured: false, image: 'https://images.unsplash.com/photo-1570125909238-7956a08b4512?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-16', name: 'Ford Transit Cargo Van', group: 'Van', category: 'VIP & Cargo Van', price: 85, seats: 3, bags: 14, transmission: 'Manual', fuel: 'Diesel', available: true, featured: false, image: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-17', name: 'Hyundai Elantra 2025', group: 'Car', category: 'Budget', price: 38, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-18', name: 'Kia Sportage GT-Line 2025', group: 'Car', category: 'SUV', price: 78, seats: 5, bags: 4, transmission: 'Auto', fuel: 'Hybrid', available: true, featured: true, image: 'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-19', name: 'Mercedes-Benz G63 AMG', group: 'Car', category: 'SUV', price: 290, seats: 5, bags: 4, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-20', name: 'Audi A6 S-Line Quattro', group: 'Car', category: 'Sedan', price: 98, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-21', name: 'BMW 530i M-Sport', group: 'Car', category: 'Sedan', price: 105, seats: 5, bags: 3, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-22', name: 'Lexus LX 600 VIP', group: 'Car', category: 'SUV', price: 190, seats: 7, bags: 5, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-23', name: 'Ford Mustang GT 5.0', group: 'Car', category: 'Sports', price: 165, seats: 4, bags: 2, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-24', name: 'Chevrolet Tahoe Z71', group: 'Car', category: 'SUV', price: 135, seats: 8, bags: 6, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-25', name: 'Porsche Taycan Turbo EV', group: 'Car', category: 'Electric', price: 215, seats: 4, bags: 3, transmission: 'Auto', fuel: 'Electric', available: true, featured: true, image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-26', name: 'Kia Carnival Hi-Limousine', group: 'Van', category: 'Passenger Van', price: 130, seats: 8, bags: 6, transmission: 'Auto', fuel: 'Petrol', available: true, featured: true, image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-27', name: 'Mercedes Sprinter Executive', group: 'Van', category: 'VIP & Cargo Van', price: 185, seats: 14, bags: 12, transmission: 'Auto', fuel: 'Diesel', available: true, featured: false, image: 'https://images.unsplash.com/photo-1570125909238-7956a08b4512?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+      { id: 'gv-28', name: 'Nissan Patrol Platinum V8', group: 'Car', category: 'SUV', price: 155, seats: 7, bags: 5, transmission: 'Auto', fuel: 'Petrol', available: true, featured: false, image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80', interiorImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', wheelsImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80' },
+    ];
+
+    // 4. APPLICATION STATE (Auto-upgrade old 16-car cache to 28-car fleet if untouched)
+    const savedVehiclesRaw = JSON.parse(localStorage.getItem('gashtvip_vehicles'));
+    const loadedVehicles = (savedVehiclesRaw && savedVehiclesRaw.length >= 28) ? savedVehiclesRaw : INITIAL_VEHICLES;
+
+    let gashtState = {
+      lang: localStorage.getItem('gashtvip_lang') || 'en',
+      theme: localStorage.getItem('gashtvip_theme') || 'dark',
+      activeGroup: 'All',
+      activeCategory: 'All',
+      sortBy: 'featured',
+      rentalDays: 3,
+      vehicles: loadedVehicles,
+      bookings: JSON.parse(localStorage.getItem('gashtvip_bookings')) || [],
+      customers: JSON.parse(localStorage.getItem('gashtvip_customers')) || [
+        { name: 'Sidra Syamand', email: 'sidra@gashtvip.com', phone: '+964 770 111 2233' }
+      ],
+      currentUser: JSON.parse(localStorage.getItem('gashtvip_currentUser')) || null,
+      adminLoggedIn: sessionStorage.getItem('gashtvip_admin') === 'true',
+      pendingIntent: null, // { type: 'vehicle', vehicleId } OR { type: 'airport' }
+      selectedVehicleId: null,
+      activeGalleryAngle: 'exterior',
+    };
+
+    function persistState() {
+      localStorage.setItem('gashtvip_lang', gashtState.lang);
+      localStorage.setItem('gashtvip_theme', gashtState.theme);
+      localStorage.setItem('gashtvip_vehicles', JSON.stringify(gashtState.vehicles));
+      localStorage.setItem('gashtvip_bookings', JSON.stringify(gashtState.bookings));
+      localStorage.setItem('gashtvip_customers', JSON.stringify(gashtState.customers));
+      localStorage.setItem('gashtvip_currentUser', JSON.stringify(gashtState.currentUser));
+    }
+
+    function gt(key) {
+      return (TRANSLATIONS[gashtState.lang] && TRANSLATIONS[gashtState.lang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function showToast(msg, isWarning = false) {
+      const banner = document.getElementById('toastBanner');
+      const iconBox = document.getElementById('toastIconBox');
+      document.getElementById('toastMessage').textContent = msg;
+      iconBox.className = isWarning
+        ? 'w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0'
+        : 'w-9 h-9 rounded-xl bg-rosegold/20 text-rosegold flex items-center justify-center shrink-0';
+      banner.classList.remove('hidden');
+      clearTimeout(window._gvToastTimer);
+      window._gvToastTimer = setTimeout(() => banner.classList.add('hidden'), 3800);
+    }
+
+    // 5. THEME & LANGUAGE (ENGLISH, KURDISH SORANI, ARABIC)
+    function applyTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark', gashtState.theme === 'dark');
+      html.classList.toggle('light', gashtState.theme !== 'dark');
+    }
+
+    function toggleTheme() {
+      gashtState.theme = gashtState.theme === 'dark' ? 'light' : 'dark';
+      persistState();
+      applyTheme();
+    }
+
+    function changeLanguage(lang) {
+      if (!['en', 'ku', 'ar'].includes(lang)) lang = 'en';
+      gashtState.lang = lang;
+      persistState();
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = (lang === 'ku' || lang === 'ar') ? 'rtl' : 'ltr';
+      document.getElementById('languageSelect').value = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = gt(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        el.placeholder = gt(el.dataset.i18nPlaceholder);
+      });
+
+      renderAuthHeaderUI();
+      renderFleet();
+      renderFaqAccordion();
+    }
+
+    // 6. MANDATORY CUSTOMER AUTHENTICATION GATE
+    function renderAuthHeaderUI() {
+      const container = document.getElementById('authContainer');
+      if (gashtState.currentUser) {
+        const myCount = gashtState.bookings.filter((b) => b.customerEmail === gashtState.currentUser.email).length;
+        container.innerHTML = `
+          <button type="button" onclick="openMyBookingsDrawer()" class="px-3 py-2 rounded-xl bg-rosegold/15 hover:bg-rosegold/25 text-rosegold border border-rosegold/30 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-qrcode"></i>
+            <span class="hidden sm:inline">${gt('navMyBookings')}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-rosegold text-obsidian text-[10px] font-extrabold">${myCount}</span>
+          </button>
+          <button type="button" onclick="logoutCustomer()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-navy-800 hover:text-rose-500 text-xs font-bold transition" title="${gt('btnSignOut')}">
+            <span class="hidden md:inline">${gashtState.currentUser.name.split(' ')[0]} • </span><i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button type="button" onclick="openAuthModal(null)" class="px-3.5 py-2 rounded-xl bg-rosegold hover:bg-rosegold-dark text-obsidian text-xs font-extrabold shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user"></i>
+            <span>${gt('btnSignIn')}</span>
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal(intent) {
+      gashtState.pendingIntent = intent;
+      switchAuthTab('login');
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLoginBtn').className = isLogin
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-rosegold text-obsidian transition'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 transition';
+      document.getElementById('tabRegisterBtn').className = !isLogin
+        ? 'py-2 rounded-lg text-xs font-extrabold bg-rosegold text-obsidian transition'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 transition';
+    }
+
+    function completeCustomerSignIn(userObj) {
+      gashtState.currentUser = userObj;
+      if (!gashtState.customers.some((c) => c.email.toLowerCase() === userObj.email.toLowerCase())) {
+        gashtState.customers.push(userObj);
+      }
+      persistState();
+      closeAuthModal();
+      renderAuthHeaderUI();
+      showToast(gt('toastWelcomeBack'));
+
+      const intent = gashtState.pendingIntent;
+      gashtState.pendingIntent = null;
+      if (intent && intent.type === 'vehicle') {
+        openSplitBookingModal(intent.vehicleId);
+      } else if (intent && intent.type === 'airport') {
+        processAirportTransferSubmission();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const existing = gashtState.customers.find((c) => c.email.toLowerCase() === email.toLowerCase());
+      completeCustomerSignIn(existing || {
+        name: email.split('@')[0] || 'GashtVIP Member',
+        email,
+        phone: '+964 770 000 0000'
+      });
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      completeCustomerSignIn({
+        name: document.getElementById('regName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        phone: document.getElementById('regPhone').value.trim()
+      });
+    });
+
+    function instantDemoCustomerLogin() {
+      completeCustomerSignIn({
+        name: 'Sidra Syamand',
+        email: 'sidra@gashtvip.com',
+        phone: '+964 770 111 2233'
+      });
+    }
+
+    function logoutCustomer() {
+      gashtState.currentUser = null;
+      persistState();
+      renderAuthHeaderUI();
+    }
+
+    // 7. FLEET RENDERING & FILTERING
+    function calcDiscountRate(days) {
+      if (days >= 7) return 0.18;
+      if (days >= 3) return 0.10;
+      return 0;
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('fleetGrid');
+      document.getElementById('countAll').textContent = gashtState.vehicles.length;
+      document.getElementById('countCars').textContent = gashtState.vehicles.filter((v) => v.group === 'Car').length;
+      document.getElementById('countVans').textContent = gashtState.vehicles.filter((v) => v.group === 'Van').length;
+      document.getElementById('fleetDaysLabel').textContent = `${gashtState.rentalDays} ${gashtState.rentalDays === 1 ? 'Day' : 'Days'}`;
+
+      let filtered = gashtState.vehicles.filter((v) => {
+        const gOk = gashtState.activeGroup === 'All' || v.group === gashtState.activeGroup;
+        const cOk = gashtState.activeCategory === 'All' || v.category === gashtState.activeCategory;
+        return gOk && cOk;
+      });
+
+      if (gashtState.sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (gashtState.sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = filtered.map((v) => {
+        const estTotal = Math.round(v.price * gashtState.rentalDays * (1 - calcDiscountRate(gashtState.rentalDays)));
+        return `
+          <div class="animate-card rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:border-rosegold/60 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 bg-navy-950 overflow-hidden group cursor-pointer" onclick="handleBookVehicleClick('${v.id}')">
+                <img src="${v.image}" alt="${v.name}" onerror="this.src='https://placehold.co/800x500/05070a/d4839e?text=GashtVIP'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-navy-950/85 text-rosegold-light text-[11px] font-bold">
+                  ${v.category}
+                </span>
+                <span class="absolute top-3 end-3 px-2.5 py-1 rounded-lg text-[11px] font-bold ${v.available ? 'bg-emerald-500/90 text-white' : 'bg-rose-500/90 text-white'}">
+                  ${v.available ? gt('availableBadge') : gt('bookedBadge')}
+                </span>
+                <span class="absolute bottom-2.5 end-2.5 px-2.5 py-1 rounded-lg bg-obsidian/80 text-white text-[10px] font-bold backdrop-blur-sm">
+                  <i class="fa-solid fa-images text-rosegold me-1"></i> 3 Views
+                </span>
+              </div>
+              <div class="p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display font-bold text-base leading-snug">${v.name}</h3>
+                  <div class="text-end shrink-0">
+                    <span class="font-display font-extrabold text-lg text-rosegold">$${v.price}</span>
+                    <span class="block text-[11px] text-slate-500 dark:text-slate-400">${gt('perDay')}</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-navy-800/80 rounded-xl px-3 py-2">
+                  <span><i class="fa-solid fa-user text-rosegold me-1"></i>${v.seats} ${gt('seatsUnit')}</span>
+                  <span><i class="fa-solid fa-suitcase text-rosegold me-1"></i>${v.bags} ${gt('bagsUnit')}</span>
+                  <span>${v.transmission}</span>
+                </div>
+                ${gashtState.rentalDays > 1 ? `<p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${gt('showingEstimates')} ${gashtState.rentalDays}d: $${estTotal}</p>` : ''}
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button type="button" onclick="handleBookVehicleClick('${v.id}')" ${!v.available ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-bold text-xs transition ${
+                v.available
+                  ? 'bg-rosegold hover:bg-rosegold-dark text-obsidian shadow'
+                  : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+              }">
+                ${v.available ? gt('bookNowBtn') : gt('bookedBadge')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 8. SPLIT-SCREEN BOOKING MODAL + 3-PHOTO GALLERY (EXTERIOR, INTERIOR, WHEELS)
+    function handleBookVehicleClick(vehicleId) {
+      const v = gashtState.vehicles.find((item) => item.id === vehicleId);
+      if (!v || !v.available) return;
+
+      // MANDATORY AUTH CHECK: Block guest booking and open Login/Register gate
+      if (!gashtState.currentUser) {
+        showToast(gt('toastLoginRequired'), true);
+        openAuthModal({ type: 'vehicle', vehicleId });
+        return;
+      }
+      openSplitBookingModal(vehicleId);
+    }
+
+    function openSplitBookingModal(vehicleId) {
+      const v = gashtState.vehicles.find((item) => item.id === vehicleId);
+      if (!v) return;
+      gashtState.selectedVehicleId = vehicleId;
+
+      document.getElementById('modalVehicleCategory').textContent = `${v.group} • ${v.category}`;
+      document.getElementById('modalVehicleName').textContent = `${v.name} — $${v.price}${gt('perDay')}`;
+
+      // Load 3 gallery thumbnails
+      document.getElementById('thumbImgExterior').src = v.image;
+      document.getElementById('thumbImgInterior').src = v.interiorImage || v.image;
+      document.getElementById('thumbImgWheels').src = v.wheelsImage || v.image;
+      switchGalleryAngle('exterior');
+
+      // Specs grid
+      document.getElementById('modalSpecsGrid').innerHTML = `
+        <div><span class="text-slate-400">Seats:</span> <strong>${v.seats} ${gt('seatsUnit')}</strong></div>
+        <div><span class="text-slate-400">Luggage:</span> <strong>${v.bags} ${gt('bagsUnit')}</strong></div>
+        <div><span class="text-slate-400">Gearbox:</span> <strong>${v.transmission}</strong></div>
+        <div><span class="text-slate-400">Fuel:</span> <strong>${v.fuel}</strong></div>
+      `;
+
+      // Pre-fill user phone & dates
+      document.getElementById('bkPhone').value = gashtState.currentUser.phone || '';
+      const qPickup = document.getElementById('searchPickupDate').value || '2026-12-14';
+      const qReturn = document.getElementById('searchReturnDate').value || '2026-12-17';
+      document.getElementById('bkPickupDate').value = qPickup;
+      document.getElementById('bkReturnDate').value = qReturn;
+      syncCuteDateLabels();
+
+      document.getElementById('bookingSplitContent').classList.remove('hidden');
+      document.getElementById('bookingPassConfirmation').classList.add('hidden');
+      recalculateBookingPrice();
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function switchGalleryAngle(angle) {
+      const v = gashtState.vehicles.find((item) => item.id === gashtState.selectedVehicleId);
+      if (!v) return;
+      gashtState.activeGalleryAngle = angle;
+
+      const mainImg = document.getElementById('modalMainCarImg');
+      const badge = document.getElementById('modalActiveAngleBadge');
+      if (angle === 'interior') {
+        mainImg.src = v.interiorImage || v.image;
+        badge.textContent = gt('angleInterior');
+      } else if (angle === 'wheels') {
+        mainImg.src = v.wheelsImage || v.image;
+        badge.textContent = gt('angleWheels');
+      } else {
+        mainImg.src = v.image;
+        badge.textContent = gt('angleExterior');
+      }
+
+      document.getElementById('thumbBtnExterior').classList.toggle('border-rosegold', angle === 'exterior');
+      document.getElementById('thumbBtnExterior').classList.toggle('border-transparent', angle !== 'exterior');
+      document.getElementById('thumbBtnInterior').classList.toggle('border-rosegold', angle === 'interior');
+      document.getElementById('thumbBtnInterior').classList.toggle('border-transparent', angle !== 'interior');
+      document.getElementById('thumbBtnWheels').classList.toggle('border-rosegold', angle === 'wheels');
+      document.getElementById('thumbBtnWheels').classList.toggle('border-transparent', angle !== 'wheels');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    function getCalculatedRentalDays() {
+      const d1 = document.getElementById('bkPickupDate').value;
+      const d2 = document.getElementById('bkReturnDate').value;
+      if (!d1 || !d2) return 1;
+      const diff = Math.ceil((new Date(d2) - new Date(d1)) / 86400000);
+      return diff > 0 ? diff : 1;
+    }
+
+    function recalculateBookingPrice() {
+      const v = gashtState.vehicles.find((item) => item.id === gashtState.selectedVehicleId);
+      if (!v) return { days: 1, total: 0 };
+      const days = getCalculatedRentalDays();
+      const base = v.price * days;
+      const discount = Math.round(base * calcDiscountRate(days));
+
+      let perDayExtras = 0;
+      if (document.getElementById('bkExtraInsurance').checked) perDayExtras += 15;
+      if (document.getElementById('bkExtraDriver').checked) perDayExtras += 35;
+      if (document.getElementById('bkExtraSeat').checked) perDayExtras += 8;
+      if (document.getElementById('bkExtraMileage').checked) perDayExtras += 12;
+
+      const extras = perDayExtras * days;
+      const total = base - discount + extras;
+
+      document.getElementById('bkDaysPreview').textContent = days;
+      document.getElementById('bkDailyPreview').textContent = v.price;
+      document.getElementById('bkSumBase').textContent = `$${base}`;
+      document.getElementById('bkSumDiscount').textContent = `-$${discount}`;
+      document.getElementById('bkSumExtras').textContent = `$${extras}`;
+      document.getElementById('bkSumTotal').textContent = `$${total}`;
+      return { days, base, discount, extras, total };
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!gashtState.currentUser) {
+        openAuthModal({ type: 'vehicle', vehicleId: gashtState.selectedVehicleId });
+        return;
+      }
+      const v = gashtState.vehicles.find((item) => item.id === gashtState.selectedVehicleId);
+      if (!v) return;
+      const calc = recalculateBookingPrice();
+      const pickupHub = document.getElementById('bkPickupHub').value;
+      const dropoffRaw = document.getElementById('bkDropoffHub').value;
+      const dropoffHub = dropoffRaw === 'Same as Pickup Hub' ? pickupHub : dropoffRaw;
+
+      const newBooking = {
+        id: 'GV-' + Math.floor(100000 + Math.random() * 900000),
+        customerName: gashtState.currentUser.name,
+        customerEmail: gashtState.currentUser.email,
+        phone: document.getElementById('bkPhone').value.trim(),
+        license: document.getElementById('bkLicense').value.trim(),
+        vehicleId: v.id,
+        vehicleName: v.name,
+        pickupHub,
+        dropoffHub,
+        dates: `${document.getElementById('bkPickupDate').value} (${document.getElementById('bkPickupTime').value}) → ${document.getElementById('bkReturnDate').value} (${calc.days}d)`,
+        notes: document.getElementById('bkNotes').value.trim(),
+        totalPrice: calc.total,
+        status: 'Confirmed'
+      };
+
+      gashtState.bookings.unshift(newBooking);
+      persistState();
+      renderAuthHeaderUI();
+      showToast(gt('toastBookingDone'));
+
+      // Switch modal to Digital QR Pass
+      document.getElementById('bookingSplitContent').classList.add('hidden');
+      document.getElementById('bookingPassConfirmation').classList.remove('hidden');
+      document.getElementById('passVehicleHeadline').textContent = `${newBooking.vehicleName} • ${newBooking.id}`;
+      renderQrCode('qrPassBox', buildQrPayload(newBooking));
+      document.getElementById('passSummaryDetails').innerHTML = `
+        <p><strong>Booking ID:</strong> <span class="font-mono text-rosegold">${newBooking.id}</span></p>
+        <p><strong>Customer:</strong> ${newBooking.customerName} (${newBooking.phone})</p>
+        <p><strong>Vehicle:</strong> ${newBooking.vehicleName}</p>
+        <p><strong>Schedule:</strong> ${newBooking.dates}</p>
+        <p><strong>Pickup Hub:</strong> ${newBooking.pickupHub}</p>
+        <p><strong>Drop-off Hub:</strong> ${newBooking.dropoffHub}</p>
+        <p><strong>Total Paid / Due:</strong> <span class="font-extrabold text-rosegold">$${newBooking.totalPrice}</span></p>
+      `;
+    });
+
+    // 9. AIRPORT TRANSFER FORM (PROTECTED BY CUSTOMER LOGIN GATE)
+    document.getElementById('airportTransferForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!gashtState.currentUser) {
+        showToast(gt('toastLoginRequired'), true);
+        openAuthModal({ type: 'airport' });
+        return;
+      }
+      processAirportTransferSubmission();
+    });
+
+    function processAirportTransferSubmission() {
+      const vehicleClass = document.getElementById('transferVehicle').value;
+      const priceMatch = vehicleClass.match(/\$(\d+)/);
+      const price = priceMatch ? parseInt(priceMatch[1], 10) : 65;
+      const airport = document.getElementById('transferAirport').value;
+      const dest = document.getElementById('transferDestination').value.trim() || 'Sulaymaniyah Hotel';
+      const dir = document.getElementById('transferDirection').value;
+
+      const airBooking = {
+        id: 'GV-AIR-' + Math.floor(1000 + Math.random() * 9000),
+        customerName: document.getElementById('transferPassengerName').value.trim() || gashtState.currentUser.name,
+        customerEmail: gashtState.currentUser.email,
+        phone: gashtState.currentUser.phone || '+964 770 000 0000',
+        license: 'Chauffeur Transfer',
+        vehicleName: vehicleClass,
+        pickupHub: dir.includes('Pickup') ? airport : dest,
+        dropoffHub: dir.includes('Pickup') ? dest : airport,
+        dates: `${document.getElementById('transferDate').value} @ ${document.getElementById('transferTime').value} • Flight ${document.getElementById('transferFlightNum').value.trim()}`,
+        notes: document.getElementById('transferSignName').value.trim(),
+        totalPrice: price,
+        status: 'Confirmed'
+      };
+
+      gashtState.bookings.unshift(airBooking);
+      persistState();
+      renderAuthHeaderUI();
+      showToast(gt('toastAirportDone'));
+      openQrInspector(airBooking.id);
+    }
+
+    // 10. QR CODE RENDERING & MY BOOKINGS DRAWER
+    function buildQrPayload(bk) {
+      // Keep QR payload concise & ASCII-safe so qrcode.min.js never hits byte overflow
+      const safeId = String(bk.id || 'GV-PASS').replace(/[^\x20-\x7E]/g, '');
+      const safeVeh = String(bk.vehicleName || '').replace(/[^\x20-\x7E]/g, '').slice(0, 32);
+      const safeDates = String(bk.dates || '').replace(/[^\x20-\x7E]/g, '').slice(0, 42);
+      return `GASHTVIP|${safeId}|${safeVeh}|${safeDates}|$${bk.totalPrice}|${bk.status}`;
+    }
+
+    function renderQrCode(elementId, text) {
+      const box = document.getElementById(elementId);
+      box.innerHTML = '';
+      try {
+        if (typeof QRCode !== 'undefined') {
+          const compactText = String(text).slice(0, 140);
+          new QRCode(box, {
+            text: compactText,
+            width: 144,
+            height: 144,
+            colorDark: '#05070a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.L
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn('QRCode fallback triggered:', err);
+      }
+      box.innerHTML = `<div class="p-2 text-[10px] text-black font-mono break-all">${text}</div>`;
+    }
+
+    function openQrInspector(bookingId) {
+      const bk = gashtState.bookings.find((item) => item.id === bookingId);
+      if (!bk) return;
+      document.getElementById('qrInspectorModal').classList.remove('hidden');
+      renderQrCode('inspectorQrBox', buildQrPayload(bk));
+      document.getElementById('inspectorDetails').innerHTML = `
+        <p><strong>ID:</strong> <span class="font-mono text-rosegold">${bk.id}</span></p>
+        <p><strong>Customer:</strong> ${bk.customerName}</p>
+        <p><strong>Vehicle:</strong> ${bk.vehicleName}</p>
+        <p><strong>Dates:</strong> ${bk.dates}</p>
+        <p><strong>Pickup:</strong> ${bk.pickupHub}</p>
+        <p><strong>Total:</strong> $${bk.totalPrice} (${bk.status})</p>
+      `;
+    }
+
+    function closeQrInspector() {
+      document.getElementById('qrInspectorModal').classList.add('hidden');
+    }
+
+    function openMyBookingsDrawer() {
+      if (!gashtState.currentUser) {
+        showToast(gt('toastLoginRequired'), true);
+        openAuthModal(null);
+        return;
+      }
+      const listEl = document.getElementById('customerBookingsList');
+      const mine = gashtState.bookings.filter((b) => b.customerEmail === gashtState.currentUser.email);
+      if (mine.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">No reservations found yet. Browse our fleet or airport transfers to book!</p>`;
+      } else {
+        listEl.innerHTML = mine.map((b) => `
+          <div class="rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-extrabold text-rosegold">${b.id}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.status === 'Cancelled' ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-500'}">${b.status}</span>
+              </div>
+              <p class="font-display font-bold text-sm text-slate-900 dark:text-white">${b.vehicleName}</p>
+              <p class="text-slate-500">${b.dates}</p>
+              <p class="text-slate-500">${b.pickupHub} → ${b.dropoffHub} • <strong>$${b.totalPrice}</strong></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openQrInspector('${b.id}')" class="px-3.5 py-2 rounded-xl bg-rosegold text-obsidian font-extrabold text-xs flex items-center gap-1.5">
+                <i class="fa-solid fa-qrcode"></i> QR Pass
+              </button>
+              ${b.status !== 'Cancelled' ? `<button type="button" onclick="cancelCustomerBooking('${b.id}')" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 font-bold text-xs">Cancel</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('myBookingsModal').classList.remove('hidden');
+    }
+
+    function closeMyBookingsDrawer() {
+      document.getElementById('myBookingsModal').classList.add('hidden');
+    }
+
+    function cancelCustomerBooking(bookingId) {
+      const bk = gashtState.bookings.find((item) => item.id === bookingId);
+      if (bk) {
+        bk.status = 'Cancelled';
+        persistState();
+        renderAuthHeaderUI();
+        openMyBookingsDrawer();
+      }
+    }
+
+    // 11. POLICIES & FAQ ACCORDION
+    function renderFaqAccordion() {
+      const container = document.getElementById('faqAccordionContainer');
+      const lang = gashtState.lang;
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaqItem(${idx})" class="w-full px-5 py-4 text-start flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-rosegold transition">
+            <span>${item.q[lang] || item.q.en}</span>
+            <i id="faqIcon-${idx}" class="fa-solid fa-chevron-down text-rosegold text-xs transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div id="faqBody-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/60 dark:border-slate-800/80 pt-3">
+            ${item.a[lang] || item.a.en}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaqItem(idx) {
+      document.getElementById(`faqBody-${idx}`).classList.toggle('hidden');
+      document.getElementById(`faqIcon-${idx}`).classList.toggle('rotate-180');
+    }
+
+    // 12. VERY ADVANCED ADMIN COMMAND CENTER
+    function openAdminCommandCenter() {
+      document.getElementById('adminCommandOverlay').classList.remove('hidden');
+      if (gashtState.adminLoggedIn) {
+        document.getElementById('adminLoginGate').classList.add('hidden');
+        document.getElementById('adminDashboardShell').classList.remove('hidden');
+        switchAdminTab('overview');
+      } else {
+        document.getElementById('adminLoginGate').classList.remove('hidden');
+        document.getElementById('adminDashboardShell').classList.add('hidden');
+      }
+    }
+
+    function closeAdminCommandCenter() {
+      document.getElementById('adminCommandOverlay').classList.add('hidden');
+    }
+
+    document.getElementById('adminAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      instantDemoAdminLogin();
+    });
+
+    function instantDemoAdminLogin() {
+      gashtState.adminLoggedIn = true;
+      sessionStorage.setItem('gashtvip_admin', 'true');
+      document.getElementById('adminLoginGate').classList.add('hidden');
+      document.getElementById('adminDashboardShell').classList.remove('hidden');
+      switchAdminTab('overview');
+    }
+
+    function switchAdminTab(tab) {
+      const panels = {
+        overview: 'admPanelOverview',
+        fleet: 'admPanelFleet',
+        bookings: 'admPanelBookings',
+        customers: 'admPanelCustomers'
+      };
+      const titles = {
+        overview: 'Analytics & Overview',
+        fleet: 'Fleet Management (Cars & Vans)',
+        bookings: 'Reservations & QR Verification',
+        customers: 'Registered Customers Directory'
+      };
+      Object.entries(panels).forEach(([key, panelId]) => {
+        document.getElementById(panelId).classList.toggle('hidden', key !== tab);
+      });
+      document.getElementById('admCurrentSectionTitle').textContent = titles[tab];
+
+      document.querySelectorAll('.adm-nav-btn').forEach((btn) => {
+        const active = btn.dataset.admTab === tab;
+        btn.className = active
+          ? 'adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-extrabold bg-rosegold text-obsidian shrink-0'
+          : 'adm-nav-btn flex items-center gap-2.5 px-4 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-navy-800 shrink-0';
+      });
+
+      if (tab === 'overview') renderAdminAnalytics();
+      if (tab === 'fleet') renderAdminFleetTable();
+      if (tab === 'bookings') renderAdminBookingsTable();
+      if (tab === 'customers') renderAdminCustomersTable();
+    }
+
+    function renderAdminAnalytics() {
+      const total = gashtState.vehicles.length;
+      const avail = gashtState.vehicles.filter((v) => v.available).length;
+      const rented = total - avail;
+      const activeBookings = gashtState.bookings.filter((b) => b.status !== 'Cancelled');
+      const rev = activeBookings.reduce((s, b) => s + (Number(b.totalPrice) || 0), 0);
+
+      document.getElementById('kpiFleetTotal').textContent = total;
+      document.getElementById('kpiAvailRatio').textContent = `${avail} / ${rented}`;
+      document.getElementById('kpiBookingsTotal').textContent = gashtState.bookings.length;
+      document.getElementById('kpiRevenueTotal').textContent = `$${rev}`;
+
+      const categories = ['Budget', 'Sedan', 'SUV', 'Sports', 'Electric', 'Passenger Van', 'VIP & Cargo Van'];
+      document.getElementById('admCategoryBars').innerHTML = categories.map((cat) => {
+        const count = gashtState.vehicles.filter((v) => v.category === cat).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="font-semibold text-slate-300">${cat}</span>
+              <span class="text-rosegold font-bold">${count} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-navy-800 overflow-hidden">
+              <div class="h-full bg-rosegold rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const feed = document.getElementById('admRecentFeed');
+      if (gashtState.bookings.length === 0) {
+        feed.innerHTML = `<p class="text-slate-500">No reservations logged yet.</p>`;
+      } else {
+        feed.innerHTML = gashtState.bookings.slice(0, 5).map((b) => `
+          <div class="p-3 rounded-xl bg-navy-950 border border-slate-800 flex items-center justify-between">
+            <div>
+              <p class="font-bold text-white">${b.customerName} • <span class="text-rosegold">${b.vehicleName}</span></p>
+              <p class="text-slate-400">${b.id} • ${b.dates}</p>
+            </div>
+            <span class="font-bold text-rosegold">$${b.totalPrice}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAdminFleetTable() {
+      const tbody = document.getElementById('admFleetTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('admFleetSearch')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('admFleetCatFilter')?.value || 'All';
+      const status = document.getElementById('admFleetStatusFilter')?.value || 'All';
+
+      const rows = gashtState.vehicles.filter((v) => {
+        const matchQ = !q || v.name.toLowerCase().includes(q) || v.category.toLowerCase().includes(q);
+        const matchCat = cat === 'All' || v.category === cat;
+        const matchStatus = status === 'All' || (status === 'Available' ? v.available : !v.available);
+        return matchQ && matchCat && matchStatus;
+      });
+
+      tbody.innerHTML = rows.map((v) => `
+        <tr class="hover:bg-navy-950/60">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${v.image}" alt="${v.name}" onerror="this.src='https://placehold.co/120x80/05070a/d4839e?text=GV'" class="w-14 h-10 rounded-lg object-cover bg-navy-800 shrink-0" />
+              <div>
+                <p class="font-bold text-white">${v.name}</p>
+                <p class="text-[11px] text-slate-400">${v.seats} seats • ${v.bags} bags • ${v.transmission} • ${v.fuel}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-slate-300">${v.group} • <span class="text-rosegold font-semibold">${v.category}</span></td>
+          <td class="py-3 px-4 font-bold text-rosegold">$${v.price}/d</td>
+          <td class="py-3 px-4">
+            <button type="button" onclick="toggleAdminVehicleAvail('${v.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${v.available ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+              ${v.available ? 'Available' : 'Booked'}
+            </button>
+          </td>
+          <td class="py-3 px-4 text-end space-x-1.5">
+            <button type="button" onclick="openAdminVehicleFormModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-rosegold hover:text-obsidian text-slate-200 font-bold transition">Edit</button>
+            <button type="button" onclick="deleteAdminVehicle('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-400 font-bold transition">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleAdminVehicleAvail(id) {
+      const v = gashtState.vehicles.find((item) => item.id === id);
+      if (v) {
+        v.available = !v.available;
+        persistState();
+        renderAdminFleetTable();
+        renderFleet();
+      }
+    }
+
+    function deleteAdminVehicle(id) {
+      gashtState.vehicles = gashtState.vehicles.filter((item) => item.id !== id);
+      persistState();
+      renderAdminFleetTable();
+      renderFleet();
+      showToast('Vehicle removed from GashtVIP fleet.');
+    }
+
+    function openAdminVehicleFormModal(id = null) {
+      const modal = document.getElementById('adminVehicleFormModal');
+      const title = document.getElementById('admVehicleModalTitle');
+      if (id) {
+        const v = gashtState.vehicles.find((item) => item.id === id);
+        if (!v) return;
+        title.textContent = 'Edit GashtVIP Vehicle';
+        document.getElementById('crudVehId').value = v.id;
+        document.getElementById('crudVehName').value = v.name;
+        document.getElementById('crudVehGroup').value = v.group;
+        document.getElementById('crudVehCat').value = v.category;
+        document.getElementById('crudVehPrice').value = v.price;
+        document.getElementById('crudVehSeats').value = v.seats;
+        document.getElementById('crudVehBags').value = v.bags;
+        document.getElementById('crudVehTrans').value = v.transmission;
+        document.getElementById('crudVehFuel').value = v.fuel;
+        document.getElementById('crudVehImgExt').value = v.image;
+        document.getElementById('crudVehImgInt').value = v.interiorImage || v.image;
+        document.getElementById('crudVehImgWhl').value = v.wheelsImage || v.image;
+      } else {
+        title.textContent = 'Add New Vehicle to GashtVIP';
+        document.getElementById('admVehicleCrudForm').reset();
+        document.getElementById('crudVehId').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeAdminVehicleFormModal() {
+      document.getElementById('adminVehicleFormModal').classList.add('hidden');
+    }
+
+    document.getElementById('admVehicleCrudForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('crudVehId').value;
+      const payload = {
+        id: existingId || ('gv-' + Date.now()),
+        name: document.getElementById('crudVehName').value.trim(),
+        group: document.getElementById('crudVehGroup').value,
+        category: document.getElementById('crudVehCat').value,
+        price: Number(document.getElementById('crudVehPrice').value) || 50,
+        seats: Number(document.getElementById('crudVehSeats').value) || 5,
+        bags: Number(document.getElementById('crudVehBags').value) || 3,
+        transmission: document.getElementById('crudVehTrans').value,
+        fuel: document.getElementById('crudVehFuel').value,
+        available: true,
+        featured: true,
+        image: document.getElementById('crudVehImgExt').value.trim(),
+        interiorImage: document.getElementById('crudVehImgInt').value.trim(),
+        wheelsImage: document.getElementById('crudVehImgWhl').value.trim()
+      };
+
+      if (existingId) {
+        const idx = gashtState.vehicles.findIndex((item) => item.id === existingId);
+        if (idx !== -1) gashtState.vehicles[idx] = { ...gashtState.vehicles[idx], ...payload };
+      } else {
+        gashtState.vehicles.unshift(payload);
+      }
+
+      persistState();
+      closeAdminVehicleFormModal();
+      renderAdminFleetTable();
+      renderFleet();
+      showToast('GashtVIP vehicle saved.');
+    });
+
+    function renderAdminBookingsTable() {
+      const tbody = document.getElementById('admBookingsTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('admBookingSearch')?.value || '').toLowerCase().trim();
+      const status = document.getElementById('admBookingStatusFilter')?.value || 'All';
+
+      const rows = gashtState.bookings.filter((b) => {
+        const matchQ = !q || b.id.toLowerCase().includes(q) || b.customerName.toLowerCase().includes(q) || b.vehicleName.toLowerCase().includes(q);
+        const matchSt = status === 'All' || b.status === status;
+        return matchQ && matchSt;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No matching reservations.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((b) => `
+        <tr class="hover:bg-navy-950/60">
+          <td class="py-3 px-4 font-mono font-bold text-rosegold">${b.id}</td>
+          <td class="py-3 px-4">
+            <p class="font-bold text-white">${b.customerName}</p>
+            <p class="text-[11px] text-slate-400">${b.phone || b.customerEmail}</p>
+          </td>
+          <td class="py-3 px-4">
+            <p class="font-semibold text-white">${b.vehicleName}</p>
+            <p class="text-[11px] text-slate-400">${b.dates}</p>
+          </td>
+          <td class="py-3 px-4 font-extrabold text-rosegold">$${b.totalPrice}</td>
+          <td class="py-3 px-4">
+            <select onchange="updateAdminBookingStatus('${b.id}', this.value)" class="rounded-lg bg-navy-800 border border-slate-700 px-2.5 py-1 text-xs text-white">
+              ${['Confirmed', 'Active', 'Completed', 'Cancelled'].map((st) => `<option value="${st}" ${b.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-4 text-end">
+            <button type="button" onclick="openQrInspector('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rosegold text-obsidian font-extrabold text-xs">QR</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateAdminBookingStatus(bookingId, newStatus) {
+      const bk = gashtState.bookings.find((item) => item.id === bookingId);
+      if (bk) {
+        bk.status = newStatus;
+        persistState();
+        renderAdminAnalytics();
+        showToast(`Booking ${bookingId} marked as ${newStatus}.`);
+      }
+    }
+
+    function renderAdminCustomersTable() {
+      const tbody = document.getElementById('admCustomersTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = gashtState.customers.map((c) => {
+        const count = gashtState.bookings.filter((b) => b.customerEmail === c.email).length;
+        return `
+          <tr class="hover:bg-navy-950/60">
+            <td class="py-3 px-4 font-bold text-white">${c.name}</td>
+            <td class="py-3 px-4 text-slate-300">${c.email}</td>
+            <td class="py-3 px-4 text-slate-400">${c.phone || '—'}</td>
+            <td class="py-3 px-4 font-bold text-rosegold">${count}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 13. CUTE 3-MONTH SIDE-BY-SIDE RANGE CALENDAR PICKER (DEC 2026 / JAN 2027 / FEB 2027)
+    let cuteCalState = {
+      target: 'search', // 'search' | 'booking'
+      edge: 'pickup',   // 'pickup' | 'return'
+      baseYear: 2026,
+      baseMonth: 11,    // 0-indexed: 11 = December 2026 (shows Dec 2026, Jan 2027, Feb 2027)
+      pickupIso: '2026-12-14',
+      returnIso: '2026-12-17'
+    };
+
+    const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTH_NAMES_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const WEEKDAY_LABELS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+
+    function formatCuteDate(iso) {
+      if (!iso) return 'Select Date';
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${MONTH_NAMES_SHORT[m - 1]} ${d}, ${y}`;
+    }
+
+    function syncCuteDateLabels() {
+      const sPick = document.getElementById('searchPickupDate').value;
+      const sRet = document.getElementById('searchReturnDate').value;
+      if (document.getElementById('searchPickupLabel')) document.getElementById('searchPickupLabel').textContent = formatCuteDate(sPick);
+      if (document.getElementById('searchReturnLabel')) document.getElementById('searchReturnLabel').textContent = formatCuteDate(sRet);
+
+      const bPick = document.getElementById('bkPickupDate').value;
+      const bRet = document.getElementById('bkReturnDate').value;
+      if (document.getElementById('bkPickupLabel')) document.getElementById('bkPickupLabel').textContent = formatCuteDate(bPick);
+      if (document.getElementById('bkReturnLabel')) document.getElementById('bkReturnLabel').textContent = formatCuteDate(bRet);
+    }
+
+    function openCuteCalendar(target, edge) {
+      cuteCalState.target = target;
+      cuteCalState.edge = edge;
+      const pickVal = document.getElementById(target === 'search' ? 'searchPickupDate' : 'bkPickupDate').value || '2026-12-14';
+      const retVal = document.getElementById(target === 'search' ? 'searchReturnDate' : 'bkReturnDate').value || '2026-12-17';
+      cuteCalState.pickupIso = pickVal;
+      cuteCalState.returnIso = retVal;
+      cuteCalState.baseYear = 2026;
+      cuteCalState.baseMonth = 11; // December 2026 -> January 2027 -> February 2027
+      renderCuteCalendar();
+      document.getElementById('cuteCalendarModal').classList.remove('hidden');
+    }
+
+    function closeCuteCalendar() {
+      document.getElementById('cuteCalendarModal').classList.add('hidden');
+    }
+
+    function setCalendarSelectingEdge(edge) {
+      cuteCalState.edge = edge;
+      renderCuteCalendar();
+    }
+
+    function shiftCalendarMonths(delta) {
+      let m = cuteCalState.baseMonth + delta;
+      let y = cuteCalState.baseYear;
+      while (m < 0) { m += 12; y -= 1; }
+      while (m > 11) { m -= 12; y += 1; }
+      cuteCalState.baseMonth = m;
+      cuteCalState.baseYear = y;
+      renderCuteCalendar();
+    }
+
+    function handleCuteDayClick(iso) {
+      if (cuteCalState.edge === 'pickup') {
+        cuteCalState.pickupIso = iso;
+        if (!cuteCalState.returnIso || cuteCalState.returnIso <= iso) {
+          const nextDay = new Date(new Date(iso).getTime() + 86400000);
+          cuteCalState.returnIso = nextDay.toISOString().split('T')[0];
+        }
+        cuteCalState.edge = 'return';
+      } else {
+        if (iso <= cuteCalState.pickupIso) {
+          cuteCalState.pickupIso = iso;
+          const nextDay = new Date(new Date(iso).getTime() + 86400000);
+          cuteCalState.returnIso = nextDay.toISOString().split('T')[0];
+        } else {
+          cuteCalState.returnIso = iso;
+          cuteCalState.edge = 'pickup';
+        }
+      }
+      renderCuteCalendar();
+    }
+
+    function renderCuteCalendar() {
+      const pPill = document.getElementById('calPillPickup');
+      const rPill = document.getElementById('calPillReturn');
+      document.getElementById('calPillPickupVal').textContent = formatCuteDate(cuteCalState.pickupIso);
+      document.getElementById('calPillReturnVal').textContent = formatCuteDate(cuteCalState.returnIso);
+
+      pPill.className = cuteCalState.edge === 'pickup'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-rosegold bg-rosegold/15 text-slate-900 dark:text-white transition'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-slate-700 dark:text-slate-300 transition';
+      rPill.className = cuteCalState.edge === 'return'
+        ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-rosegold bg-rosegold/15 text-slate-900 dark:text-white transition'
+        : 'px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 text-slate-700 dark:text-slate-300 transition';
+
+      const daysDiff = Math.max(1, Math.ceil((new Date(cuteCalState.returnIso) - new Date(cuteCalState.pickupIso)) / 86400000));
+      const disc = daysDiff >= 7 ? '18% Multi-Day Discount!' : (daysDiff >= 3 ? '10% Multi-Day Discount!' : 'Standard Daily Rate');
+      document.getElementById('calSummaryBadge').textContent = `${daysDiff} ${daysDiff === 1 ? 'Day' : 'Days'} Selected • ${disc}`;
+
+      const grid = document.getElementById('cuteThreeMonthGrid');
+      const monthsHtml = [];
+
+      for (let offset = 0; offset < 3; offset++) {
+        let m = cuteCalState.baseMonth + offset;
+        let y = cuteCalState.baseYear;
+        while (m > 11) { m -= 12; y += 1; }
+
+        const firstWeekday = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+        let cells = '';
+        for (let blank = 0; blank < firstWeekday; blank++) {
+          cells += `<div class="h-9"></div>`;
+        }
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const isPast = iso < '2026-12-13';
+          const isPickup = iso === cuteCalState.pickupIso;
+          const isReturn = iso === cuteCalState.returnIso;
+          const inRange = iso > cuteCalState.pickupIso && iso < cuteCalState.returnIso;
+
+          let btnCls = 'h-9 w-9 mx-auto rounded-xl text-xs font-semibold flex items-center justify-center transition ';
+          if (isPast) {
+            btnCls += 'text-slate-300 dark:text-slate-600 cursor-not-allowed';
+          } else if (isPickup || isReturn) {
+            btnCls += 'bg-rosegold text-obsidian font-extrabold ring-2 ring-rosegold-light shadow-md scale-105';
+          } else if (inRange) {
+            btnCls += 'bg-rosegold/20 text-rosegold font-bold';
+          } else {
+            btnCls += 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 hover:ring-1 hover:ring-rosegold';
+          }
+
+          cells += `
+            <button type="button" ${isPast ? 'disabled' : `onclick="handleCuteDayClick('${iso}')"`} class="${btnCls}">
+              ${day}
+            </button>
+          `;
+        }
+
+        monthsHtml.push(`
+          <div class="rounded-2xl bg-slate-50/70 dark:bg-navy-950/70 border border-slate-200/80 dark:border-slate-800 p-4">
+            <h4 class="font-display font-extrabold text-center text-base text-slate-900 dark:text-white mb-3">
+              ${MONTH_NAMES_FULL[m]} ${y}
+            </h4>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 mb-2">
+              ${WEEKDAY_LABELS.map((w) => `<span>${w}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 gap-y-1.5 text-center">
+              ${cells}
+            </div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = monthsHtml.join('');
+    }
+
+    function confirmCuteCalendarSelection() {
+      const daysDiff = Math.max(1, Math.ceil((new Date(cuteCalState.returnIso) - new Date(cuteCalState.pickupIso)) / 86400000));
+      gashtState.rentalDays = daysDiff;
+
+      // Sync both search bar and booking modal dates
+      document.getElementById('searchPickupDate').value = cuteCalState.pickupIso;
+      document.getElementById('searchReturnDate').value = cuteCalState.returnIso;
+      document.getElementById('bkPickupDate').value = cuteCalState.pickupIso;
+      document.getElementById('bkReturnDate').value = cuteCalState.returnIso;
+      syncCuteDateLabels();
+
+      const rangeLabel = document.getElementById('fleetDateRangeLabel');
+      if (rangeLabel) {
+        rangeLabel.textContent = `${formatCuteDate(cuteCalState.pickupIso)} → ${formatCuteDate(cuteCalState.returnIso)}`;
+      }
+
+      renderFleet();
+      if (gashtState.selectedVehicleId) {
+        recalculateBookingPrice();
+      }
+      closeCuteCalendar();
+    }
+
+    // 14. SETTINGS & MOBILE TAB HELPERS
+    function openSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+    function resetGashtDemoData() {
+      gashtState.vehicles = JSON.parse(JSON.stringify(INITIAL_VEHICLES));
+      gashtState.bookings = [];
+      gashtState.currentUser = null;
+      persistState();
+      renderAuthHeaderUI();
+      renderFleet();
+      closeSettingsModal();
+      showToast('GashtVIP demo data has been reset.');
+    }
+    function highlightMobileTab(tab) {
+      document.querySelectorAll('.app-bottom-btn').forEach((btn) => {
+        const active = btn.dataset.appTab === tab;
+        btn.className = active
+          ? 'app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-extrabold text-rosegold'
+          : 'app-bottom-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400';
+      });
+    }
+
+    // 14. EVENT BINDINGS & INIT
+    document.getElementById('languageSelect').addEventListener('change', (e) => changeLanguage(e.target.value));
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('openAdminBtn').addEventListener('click', openAdminCommandCenter);
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.group-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gashtState.activeGroup = btn.dataset.group;
+        document.querySelectorAll('.group-tab').forEach((b) => {
+          const active = b.dataset.group === gashtState.activeGroup;
+          b.className = active
+            ? 'group-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 dark:bg-rosegold text-white dark:text-obsidian shadow'
+            : 'group-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+        });
+        renderFleet();
+      });
+    });
+
+    document.querySelectorAll('.fleet-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gashtState.activeCategory = btn.dataset.filter;
+        document.querySelectorAll('.fleet-tab').forEach((b) => {
+          const active = b.dataset.filter === gashtState.activeCategory;
+          b.className = active
+            ? 'fleet-tab active px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-rosegold/20 text-rosegold border border-rosegold/40'
+            : 'fleet-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-white dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:border-rosegold border border-slate-200 dark:border-slate-700';
+        });
+        renderFleet();
+      });
+    });
+
+    document.getElementById('sortFleetSelect').addEventListener('change', (e) => {
+      gashtState.sortBy = e.target.value;
+      renderFleet();
+    });
+
+    document.getElementById('quickSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('searchType').value;
+      if (type === 'Car' || type === 'Van') {
+        gashtState.activeGroup = type;
+        gashtState.activeCategory = 'All';
+      } else if (type !== 'All') {
+        gashtState.activeGroup = 'All';
+        gashtState.activeCategory = type;
+      } else {
+        gashtState.activeGroup = 'All';
+        gashtState.activeCategory = 'All';
+      }
+
+      const d1 = document.getElementById('searchPickupDate').value;
+      const d2 = document.getElementById('searchReturnDate').value;
+      if (d1 && d2) {
+        const diff = Math.ceil((new Date(d2) - new Date(d1)) / 86400000);
+        if (diff > 0) gashtState.rentalDays = diff;
+      }
+      renderFleet();
+      document.getElementById('fleet').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    ['bkPickupDate', 'bkReturnDate', 'bkExtraInsurance', 'bkExtraDriver', 'bkExtraSeat', 'bkExtraMileage'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', recalculateBookingPrice);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      changeLanguage(gashtState.lang);
+      syncCuteDateLabels();
+      renderAuthHeaderUI();
+      renderFleet();
+      renderFaqAccordion();
+    });
+  </script>
+</body>
+</html>
